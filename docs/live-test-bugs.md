@@ -100,3 +100,13 @@ Review regressions also caught retry-stop reopening and unrecoverable fourth-att
 states; budget/stops are now preserved with explicit recovery.35 new cases/full748 backend pass,
 1 optional Storage skip. These are fake-provider/Storage reproductions, not fresh live-platform
 failures. External-download grant fencing and object orphan reconciliation remain open gates.
+
+## External download credential races — S49 review branch, 2026-11-28
+
+Synthetic worker/HTTP cases cover missing/replaced/disconnected/ABA/unbound grants, redirect and
+response races, replacement during embedding and during credential load, direct unbound worker
+calls and stopped-state recovery.22 new cases/full770 backend pass,1 optional Storage skip. Manual
+redirect checks preserve full-origin boundaries (including explicit port0), bound loops and never
+restore bearer after crossing origins. Cached inline processing after disconnect still works.
+Dev browser/API before/after checks passed; no real LMS availability claim. Full SSRF policy and
+Storage orphans remain separate gates.

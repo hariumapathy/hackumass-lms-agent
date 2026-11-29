@@ -153,33 +153,67 @@ async def delete_user_files(user_id: object, storage: Storage | None = None) -> 
 
 
 def http_downloader(
-    bearer_token: str | None, client: httpx.AsyncClient | None = None
+    bearer_token: str | None,
+    client: httpx.AsyncClient | None = None,
+    *,
+    checkpoint: Callable[[], Awaitable[None]] | None = None,
+    credential_origin: str | None = None,
 ) -> Downloader:
-    """Download with the worker's credentials. httpx drops `Authorization` on cross-origin
-    redirects (Canvas file downloads redirect to a signed S3/CDN URL)."""
+    """Bounded GET redirects with a grant check before each hop and at completion.
+
+    Production supplies the configured origin and mandatory worker grant checkpoint. Optional
+    arguments retain low-level fake-transport tests; this helper never loads credentials itself.
+    """
+
+    def origin(url: httpx.URL) -> tuple[str, str, int]:
+        return (
+            url.scheme.lower(),
+            url.host.lower(),
+            url.port if url.port is not None else (443 if url.scheme == "https" else 80),
+        )
 
     async def download(ref: DownloadRef) -> bytes:
         if ref.size_bytes is not None and ref.size_bytes > MAX_BYTES:
             raise SkipProcessing("file is over 50 MB")
-        headers = {"Authorization": f"Bearer {bearer_token}"} if bearer_token else {}
+        url = httpx.URL(ref.url)
+        allowed = origin(httpx.URL(credential_origin)) if credential_origin else origin(url)
+        send_auth = bool(bearer_token and origin(url) == allowed)
         own = client is None
-        c = client or httpx.AsyncClient(timeout=60, follow_redirects=True)
+        c = client or httpx.AsyncClient(timeout=60)
         try:
-            async with c.stream("GET", ref.url, headers=headers, follow_redirects=True) as resp:
-                if resp.status_code in {401, 403}:
-                    raise SourceAccessError("This file is unavailable.")
-                if resp.status_code in {408, 409, 425, 429} or resp.status_code >= 500:
-                    raise PlatformError(f"download failed: {resp.status_code}")
-                if resp.status_code >= 400:
-                    raise ExtractError(f"download failed: {resp.status_code}")
-                if int(resp.headers.get("content-length") or 0) > MAX_BYTES:
-                    raise SkipProcessing("file is over 50 MB")
-                buf = bytearray()
-                async for part in resp.aiter_bytes():
-                    buf.extend(part)
-                    if len(buf) > MAX_BYTES:
+            for hop in range(11):
+                if url.scheme not in {"http", "https"} or url.username or url.password:
+                    raise ExtractError("unsupported download address")
+                if checkpoint is not None:
+                    await checkpoint()
+                headers = {"Authorization": f"Bearer {bearer_token}"} if send_auth else {}
+                async with c.stream("GET", url, headers=headers, follow_redirects=False) as resp:
+                    if resp.status_code in {301, 302, 303, 307, 308}:
+                        location = resp.headers.get("location")
+                        if not location or hop == 10:
+                            raise ExtractError("download redirect limit or missing destination")
+                        target = url.join(location)
+                        if origin(target) != origin(url):
+                            send_auth = False  # Never restore auth later in this chain.
+                        url = target
+                        continue
+                    if resp.status_code in {401, 403}:
+                        raise SourceAccessError("This file is unavailable.")
+                    if resp.status_code in {408, 409, 425, 429} or resp.status_code >= 500:
+                        raise PlatformError(f"download failed: {resp.status_code}")
+                    if resp.status_code >= 400:
+                        raise ExtractError(f"download failed: {resp.status_code}")
+                    if int(resp.headers.get("content-length") or 0) > MAX_BYTES:
                         raise SkipProcessing("file is over 50 MB")
-                return bytes(buf)
+                    buf = bytearray()
+                    async for part in resp.aiter_bytes():
+                        buf.extend(part)
+                        if len(buf) > MAX_BYTES:
+                            raise SkipProcessing("file is over 50 MB")
+                    if checkpoint is not None:
+                        await checkpoint()
+                    return bytes(buf)
+            raise ExtractError("download redirect limit")
         except httpx.TransportError as exc:
             raise PlatformError(f"download failed: {type(exc).__name__}") from exc
         finally:

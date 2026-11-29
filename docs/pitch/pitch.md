@@ -64,5 +64,6 @@ See [hackathon.md → Judging criteria](../hackathon.md#judging-criteria--how-we
 | Failed processing repair (S45) | Review branch only: bounded retries, safe stop categories, scoped operator/legacy recovery; S48 covers publication; external-download authorization remains |
 | Source import/disconnect races (S46) | Review branch only: serialized platform imports, credential-bound jobs and transactional source/status fences;30 synthetic regressions, no new live-platform verification; S48 covers processing publication |
 | Processing publication (S48) | Review branch only: stale source/intent generations cannot replace chunks/pointers/status; immutable upload attempts and atomic DB completion;35 synthetic regressions, external-download grant fencing remains next |
+| Download credentials (S49) | Separate review branch: captured grant/checkpointed GETs and guarded publication;22 synthetic cases plus before/after local dev checks; no fresh live-platform validation |
 | Echo360 lecture recordings (S15) | ⬜ stretch; hidden in the app (no connector) |
 | _everything else_ | ⬜ in progress, see [specs](../specs/README.md) |

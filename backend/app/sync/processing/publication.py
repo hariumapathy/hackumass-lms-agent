@@ -15,7 +15,7 @@ from uuid import UUID
 from psycopg import AsyncConnection
 
 from app.db.repositories import processing as intents
-from app.sync.access import session_lock
+from app.sync.access import Grant, require_current, session_lock
 
 ParentTable = Literal["materials", "posts"]
 
@@ -35,6 +35,8 @@ class WorkSnapshot:
     intent_revision: UUID | None = None
     base_version: int | None = None
     base_path: str | None = None
+    download_grant: Grant | None = None
+    platform: str | None = None
 
 
 _expected: ContextVar[WorkSnapshot | None] = ContextVar("expected_processing_work", default=None)
@@ -51,6 +53,10 @@ def bind_intent(row: dict[str, Any]) -> Iterator[None]:
             source_hash=row["source_hash"],
             intent_id=row["id"],
             intent_revision=row["revision"],
+            download_grant=Grant(row["download_connection_id"], row["download_secret_revision"])
+            if row.get("download_connection_id") and row.get("download_secret_revision")
+            else None,
+            platform=row.get("parent_platform"),
         )
     )
     try:
@@ -84,7 +90,30 @@ def snapshot(
         or expected.source_hash != observed.source_hash
     ):
         raise ProcessingSuperseded()
-    return replace(observed, intent_id=expected.intent_id, intent_revision=expected.intent_revision)
+    return replace(
+        observed,
+        intent_id=expected.intent_id,
+        intent_revision=expected.intent_revision,
+        download_grant=expected.download_grant,
+        platform=expected.platform,
+    )
+
+
+def expected_download(user_id: UUID, material_id: UUID) -> WorkSnapshot:
+    """Production workers cannot use arbitrary direct/legacy download payloads."""
+    from app.sync.processing.failures import ProcessingFailure
+
+    work = _expected.get()
+    if (
+        not work
+        or work.user_id != user_id
+        or work.parent_id != material_id
+        or work.table != "materials"
+        or work.download_grant is None
+        or work.platform != "canvas"
+    ):
+        raise ProcessingFailure("source_auth", "download_refresh_required")
+    return work
 
 
 @asynccontextmanager
@@ -106,6 +135,12 @@ async def publication(
     conn: AsyncConnection[Any], work: WorkSnapshot
 ) -> AsyncIterator[dict[str, Any]]:
     async with conn.transaction():
+        if work.download_grant is not None:
+            if work.platform is None:
+                raise ProcessingSuperseded()
+            await require_current(
+                conn, work.user_id, work.platform, work.download_grant, locked=True
+            )
         parent = await (
             await conn.execute(
                 f"select * from {work.table} where user_id=%s and id=%s for update",
@@ -129,7 +164,8 @@ async def publication(
         if work.intent_id is not None:
             row = await (
                 await conn.execute(
-                    "select revision,source_hash,parent_source_revision,completed_at "
+                    "select revision,source_hash,parent_source_revision,completed_at, "
+                    "download_connection_id,download_secret_revision "
                     "from processing_intents "
                     "where user_id=%s and id=%s "
                     "and coalesce(material_id,post_id)=%s for update",
@@ -142,6 +178,13 @@ async def publication(
                 or row["completed_at"]
                 or row["source_hash"] != work.source_hash
                 or row["parent_source_revision"] != work.source_revision
+                or (
+                    work.download_grant is not None
+                    and (
+                        row["download_connection_id"] != work.download_grant.connection_id
+                        or row["download_secret_revision"] != work.download_grant.revision
+                    )
+                )
             ):
                 raise ProcessingSuperseded()
         yield parent
