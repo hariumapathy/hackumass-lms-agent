@@ -8,11 +8,11 @@
 - Before/after local app checks: production3000/API8000, actual dev3001 desktop/phone, synthetic authenticated API ownership check; account cleaned.0008 additive locally, no imported data reset. Worker paused through fixtures and restarted afterward.
 
 ## In progress
-- S52 verified: bounded metadata-only read-only preview with27 new cases; full842 backend/1 optional Storage skip,102 frontend/6 browser and static checks green. Before/after real dev/API checks pass; commit/push/stacked review next. No spending/apply/cutover.
+- S52 verified: bounded metadata-only read-only preview with27 new cases; full842 backend/1 optional Storage skip,102 frontend/6 browser and static checks green. Before/after real dev/API checks pass; Pushed0c31d88 in draft PR38 against S51; review/check latest CI before merge. No spending/apply/cutover.
 - S49 PR35 and S50 PR36 CI both green. S51 verified on its own branch:21 new regressions, full815 backend/1 optional skip,102 frontend/6 browser, static checks green; private fingerprint excluded from public API.0009 nullable/no-backfill applied with imports retained. Real before/after dev/API/browser checks passed; worker restarted after fixtures. Pushed f3d3d0b in stacked draft PR37; backend/web CI green.
 
 ## Next
-1. Push S52/stacked review against S51 and verify CI. Main unchanged; dev3001/API8000/worker available.
+1. Review S52 draft PR38 against S51; check CI at the latest head before merging. Main unchanged; dev3001/API8000/worker available.
 2. Next separate feature: consented staged backfill/cutover; S52 preview is advisory only. Never infer legacy vectors or automatically spend on private content. Keep Gemini; provider cost work deferred.
 3. Remaining storage/recovery/deployment gates, Google/onboarding/integrations, scoped chats/memory/UI and invited pilot remain pending.
 

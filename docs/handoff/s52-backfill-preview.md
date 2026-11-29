@@ -1,6 +1,7 @@
 # S52 checkpoint — 2026-11-28
 
 Branch `codex/s52-backfill-preview`, based on S51 `10cc9da` (PR37 both CI jobs green).
+Code `0c31d88` is pushed in [draft PR38](https://github.com/hariumapathy/hackumass-lms-agent/pull/38).
 Stack review against `codex/s51-index-provenance`. Earlier layers: PR34 foundation, PR35 S49,
 PR36 S50, PR37 S51. Keep main unchanged; do not flatten the stack or reset retained local data.
 
@@ -27,7 +28,8 @@ path, pinned pnpm10.34.9 and NODE_OPTIONS=--no-experimental-webstorage. Stop rea
 E2E3100 because one Next dev lock per checkout. No new dependencies/migrations/public contracts.
 
 Next:
-1. Commit/push this feature, open stacked draft PR against S51 and verify remote SHA/CI.
+1. Review draft PR38 against S51; check backend/web CI at the latest head before any merge.
+   Code SHA verified remotely; all local acceptance checks above passed.
 2. Separately specify/test/design consented staged re-embedding/cutover. Preserve source/current
    chunk snapshots, historical citation IDs, intent stops/budgets, account-deletion fencing and
    rollback. Never infer legacy provenance or auto-send private content. S52 is not RS07 completion.
