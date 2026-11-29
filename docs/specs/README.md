@@ -68,9 +68,10 @@ All specs below start as `Draft`. Review and mark `Ready` during hours 0–2 (St
 | S45 | [Processing retries and repair](S45-processing-retries-and-recovery.md) | Implemented on review branch; unmerged; success-publication fencing is next |
 | S46 | [Source execution and connection fences](S46-source-execution-and-connection-fences.md) | Implemented on review branch; unmerged; successful processing publication remains separate |
 | S47 | [Local web configuration safety](S47-local-web-env-safety.md) | Implemented on review branch; unmerged;7 failing-first shell regressions and real relaunch check |
-| S48 | [Processing publication fences](S48-processing-publication-fences.md) | Implemented on review branch; unmerged; external-download grant fencing remains S49 |
+| S48 | [Processing publication fences](S48-processing-publication-fences.md) | Implemented on review branch; unmerged; download grant fencing is implemented separately in S49 |
 | S49 | [Download grant fencing](S49-download-grants.md) | Implemented/verified on its own feature branch; unmerged;22 new cases and before/after dev-server checks |
-| S50 | [Embedding identity/vector contract](S50-embedding-contract.md) | Verified on its own feature branch; persisted index/query generation enforcement remains next |
+| S50 | [Embedding identity/vector contract](S50-embedding-contract.md) | Verified on its own feature branch; S51 supplies persisted/query identity enforcement; backfill remains separate |
+| S51 | [Persisted/query vector provenance](S51-index-provenance.md) | Verified on its own feature branch;21 new cases; consented backfill/cutover remains separate |
 
 ## Cross-cutting rules (apply to every spec)
 - [AGENTS.md non-negotiable rules](../../AGENTS.md#non-negotiable-rules)

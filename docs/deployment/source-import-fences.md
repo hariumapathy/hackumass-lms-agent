@@ -47,8 +47,9 @@ Canceled/failed session-lock acquisition closes its connection to avoid leaking 
 
 ## Limits and rollback
 
-Successful file/chunk/Storage publication fencing, processing-side disconnect behavior and active
-stale-worker takeover remain separate work. This change does not recall in-flight external reads,
+S48 adds [processing publication fences](processing-publication.md) and S49 adds
+[download grant checks](download-grants.md) on dependent review branches. Active stale-worker
+takeover and object orphan reconciliation remain separate work. This change does not recall in-flight external reads,
 make imports a push feed, or promise that an earlier committed source record will be removed on
 disconnect. Clear saved data uses the separate S40 deletion barrier.
 

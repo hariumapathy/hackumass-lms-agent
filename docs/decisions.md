@@ -82,3 +82,5 @@ _Still in planning — stack, roles and final MVP scope not yet locked. See [06-
 - 2026-11-28 (user/S49): one branch per feature, sequential planning/TDD plus before/after real dev checks; stacked PRs until foundations merge. S49 records download credential origin, guards every admitted GET hop/publication, drops bearer across full-origin changes and retains explicit stopped-state recovery.0008 private only; main unchanged.
 
 - 2026-11-28 (S50): public immutable effective embedding identity plus strict batch/vector/serialization contract; invalid query output falls back to text search. No migration/provider/request change; persisted generation filtering/backfill is a separate RS07 gate.
+
+- 2026-11-28 (S51): nullable private chunk fingerprint with no inferred default/backfill; stamp newly generated stable identities, pair query vector/identity and filter vector candidates before limits while retaining lexical evidence. Unknown/mismatched unchanged embeddings stop without automatic spend.0009 additive; consented cutover remains separate.

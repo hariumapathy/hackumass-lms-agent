@@ -21,6 +21,7 @@ from tests.integration.db import (
 )
 
 pytestmark = pytest.mark.integration
+VECTOR_SPACE = "test-s41-unit-space"
 
 
 @pytest.fixture
@@ -78,6 +79,9 @@ def context(conn, uid):
 @pytest.mark.parametrize("branch", ["lexical", "vector", "hybrid"])
 async def test_s41_t01_current_search_excludes_removed_foreign_old(conn, sources, branch):
     uid, _, active, _, _ = sources
+    await conn.execute(
+        "update chunks set embedding_fingerprint=%s where user_id=%s", (VECTOR_SPACE, uid)
+    )
     rows = await repo.search_chunks(
         conn,
         uid,
@@ -87,6 +91,7 @@ async def test_s41_t01_current_search_excludes_removed_foreign_old(conn, sources
         "any",
         None,
         8,
+        query_fingerprint=VECTOR_SPACE,
     )
     assert len(rows) == 2
     assert {r["course_id"] for r in rows} == {active["courses"]}
@@ -145,6 +150,9 @@ async def test_s41_t05_removed_hits_cannot_fill_candidate_window(conn, sources, 
     # Every removed hit is nearer than the active slide, but the active slide is above floor.
     farther = "[" + ",".join(["0.8", "0.6"] + ["0"] * 1534) + "]"
     await conn.execute("update chunks set embedding=%s where id=%s", (farther, active["chunks"]))
+    await conn.execute(
+        "update chunks set embedding_fingerprint=%s where user_id=%s", (VECTOR_SPACE, uid)
+    )
     rows = await repo.search_chunks(
         conn,
         uid,
@@ -154,11 +162,20 @@ async def test_s41_t05_removed_hits_cannot_fill_candidate_window(conn, sources, 
         "slides",
         "canvas",
         8,
+        query_fingerprint=VECTOR_SPACE,
     )
     assert [r["chunk_id"] for r in rows] == [active["chunks"]]
     assert (
         await repo.search_chunks(
-            conn, uid, "memoization", ONE_VEC, removed["courses"], "any", None, 8
+            conn,
+            uid,
+            "memoization",
+            ONE_VEC,
+            removed["courses"],
+            "any",
+            None,
+            8,
+            query_fingerprint=VECTOR_SPACE,
         )
         == []
     )

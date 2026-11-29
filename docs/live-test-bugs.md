@@ -120,3 +120,13 @@ text-search fallback.24 new cases/full794 backend pass,1 optional Storage skip; 
 browser/static and before/after real dev checks passed. Public provider identities are explicit,
 but legacy chunk provenance is not yet persisted or filtered. RS07 remains open for that next
 feature; no real provider/private-data re-embedding was run.
+
+## Persisted vector provenance — S51 review branch, 2026-11-28
+
+The prior index had no stored identity and unchanged-content checks compared text alone. S51
+leaves old/raw vectors unverified, stamps only newly generated stable identities, and requires a
+matching query fingerprint for vector candidates. Lexical evidence remains usable. Root review
+also reproduced identity mutation during unchanged-read completion; both material/post paths
+now validate inside their guarded completion.21 new cases/full815 backend pass,1 optional Storage
+skip;102 frontend/6 browser/static and before/after dev checks passed. No private-data backfill or
+paid-provider call was run; consented migration/cutover and filtered ANN recall remain open gates.

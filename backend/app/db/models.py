@@ -165,6 +165,7 @@ class Chunk(BaseModel):
     end_s: int | None = None
     token_count: int
     embedding: list[float] | str | None = None
+    embedding_fingerprint: str | None = Field(default=None, exclude=True, repr=False)
     created_at: datetime | None = None
 
 

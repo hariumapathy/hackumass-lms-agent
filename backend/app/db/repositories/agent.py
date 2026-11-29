@@ -134,6 +134,8 @@ async def search_chunks(
     kind: str,
     source: str | None,
     k: int,
+    *,
+    query_fingerprint: str | None = None,
 ) -> list[dict[str, Any]]:
     """Hybrid search (S21 rule 2): vector top 30 + full-text top 30 -> RRF (k=60) -> top k.
     Vector hits under the similarity floor are ignored (rule 8). SQL text is built only from the
@@ -142,14 +144,15 @@ async def search_chunks(
     base = f"where ch.user_id = %s and {_CURRENT_CHUNK}{where}"
     ranks: dict[int, float] = {}
     rows: dict[int, dict[str, Any]] = {}
-    if query_vec is not None:
+    if query_vec is not None and query_fingerprint:
         vector_sql = (
             f"select 1 - (ch.embedding <=> %s::extensions.vector) as sim, {_CHUNK_COLUMNS} "
-            f"{_CHUNK_FROM} {base} "
+            f"{_CHUNK_FROM} {base} and ch.embedding_fingerprint = %s "
             f"order by ch.embedding <=> %s::extensions.vector limit {CANDIDATES}"
         )
         cur = await conn.execute(
-            cast(LiteralString, vector_sql), (query_vec, user_id, *params, query_vec)
+            cast(LiteralString, vector_sql),
+            (query_vec, user_id, *params, query_fingerprint, query_vec),
         )
         for rank, row in enumerate(r for r in await cur.fetchall() if r["sim"] >= SIMILARITY_FLOOR):
             ranks[row["chunk_id"]] = ranks.get(row["chunk_id"], 0) + 1 / (RRF_K + rank + 1)

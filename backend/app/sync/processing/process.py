@@ -14,7 +14,15 @@ from psycopg import AsyncConnection
 from pydantic import BaseModel
 
 from app.connectors.base import AuthExpired, DownloadRef, NMaterial, SourceSuperseded, TranscriptCue
-from app.core.embeddings import BATCH_SIZE, EmbeddingProvider, to_pgvector, validate_vectors
+from app.core.embeddings import (
+    BATCH_SIZE,
+    EmbeddingIdentity,
+    EmbeddingProvider,
+    EmbeddingsConfigError,
+    require_identity,
+    to_pgvector,
+    validate_vectors,
+)
 from app.db.repositories import sync as repo
 from app.sync.access import require_current
 from app.sync.access import snapshot as connection_snapshot
@@ -71,8 +79,11 @@ async def _set_status(
     error: str | None,
     *,
     finished: bool = False,
+    embedding_contract: tuple[EmbeddingProvider, EmbeddingIdentity] | None = None,
 ) -> None:
     async with publication(conn, work):
+        if embedding_contract is not None:
+            require_identity(*embedding_contract)
         await conn.execute(
             "update materials set processing_status=%s,processing_error=%s "
             "where user_id=%s and id=%s",
@@ -98,19 +109,31 @@ def _ext(mime: str | None, filename: str | None) -> str:
 
 async def _current_texts(conn: AsyncConnection[Any], user_id: UUID, col: str, parent: UUID) -> list:
     cur = await conn.execute(
-        f"select text from chunks where user_id = %s and {col} = %s and is_current "  # type: ignore[arg-type]  # noqa: S608
+        "select text,embedding_fingerprint from chunks "
+        f"where user_id = %s and {col} = %s and is_current "  # type: ignore[arg-type]  # noqa: S608
         "order by id",
         (user_id, parent),
     )
-    return [r["text"] for r in await cur.fetchall()]
+    return list(await cur.fetchall())
+
+
+def _reusable(current: list, drafts: list[ChunkDraft], fingerprint: str) -> bool:
+    if [r["text"] for r in current] != [d.text for d in drafts]:
+        return False
+    if any(r["embedding_fingerprint"] != fingerprint for r in current):
+        raise EmbeddingsConfigError("Existing content has no verified matching embedding identity.")
+    return True
 
 
 async def _embed(embeddings: EmbeddingProvider, texts: list[str]) -> list[list[float]]:
+    identity = embeddings.identity
     out: list[list[float]] = []
     for i in range(0, len(texts), BATCH_SIZE):  # rule 7: batches of 100
+        require_identity(embeddings, identity)
         batch = texts[i : i + BATCH_SIZE]
         vectors = await embeddings.embed(batch)
         validate_vectors(vectors, len(batch))
+        require_identity(embeddings, identity)
         out.extend(vectors)
     return out
 
@@ -125,6 +148,7 @@ async def _write_chunks(
     material_id: UUID | None = None,
     post_id: UUID | None = None,
     version: int | None = None,
+    fingerprint: str,
 ) -> list[int]:
     """Insert new current chunks, then flip every other current chunk of the parent. Call inside
     a transaction."""
@@ -133,8 +157,9 @@ async def _write_chunks(
         row = await _one(
             conn,
             "insert into chunks (user_id, course_id, material_id, post_id, material_version, "
-            "is_current, text, page, start_s, end_s, token_count, embedding) "
-            "values (%s,%s,%s,%s,%s,true,%s,%s,%s,%s,%s,%s::extensions.vector) returning id",
+            "is_current, text, page, start_s, end_s, token_count, "
+            "embedding, embedding_fingerprint) "
+            "values (%s,%s,%s,%s,%s,true,%s,%s,%s,%s,%s,%s::extensions.vector,%s) returning id",
             (
                 user_id,
                 course_id,
@@ -147,6 +172,7 @@ async def _write_chunks(
                 d.end_s,
                 d.token_count,
                 to_pgvector(vec),
+                fingerprint,
             ),
         )
         new_ids.append(row["id"])
@@ -219,6 +245,7 @@ async def _process_material(
             pass  # Trusted fixture helpers may use fake downloads without a connected platform.
     await _set_status(conn, work, "processing", None)
     try:
+        identity = embeddings.identity
         data: bytes | None = None
         mime = m["mime_type"]
         if source.cues:
@@ -240,12 +267,16 @@ async def _process_material(
         if not drafts:
             raise SkipProcessing(NO_TEXT)
         current = await _current_texts(conn, user_id, "material_id", material_id)
-        if current == [d.text for d in drafts]:  # same content: no new version, no re-embedding
-            await _set_status(conn, work, "done", None, finished=True)
+        if _reusable(current, drafts, identity.fingerprint):
+            await _set_status(
+                conn, work, "done", None, finished=True, embedding_contract=(embeddings, identity)
+            )
             return "unchanged"
 
         version = m["version"] + 1 if (current or m["storage_path"]) else m["version"]
+        require_identity(embeddings, identity)
         vectors = await _embed(embeddings, [d.text for d in drafts])
+        require_identity(embeddings, identity)
         path = None
         if data is not None and storage is not None:
             async with publication(conn, work):
@@ -259,8 +290,10 @@ async def _process_material(
                 _ext(mime, source.download.filename if source.download else None),
                 attempt_id=uuid4(),
             )
+            require_identity(embeddings, identity)
             await storage.upload(path, data, mime or "application/octet-stream")
         async with publication(conn, work) as parent:
+            require_identity(embeddings, identity)
             # Same-parent processors serialize; still allocate from the locked current state.
             version = (
                 parent["version"] + 1 if (current or parent["storage_path"]) else parent["version"]
@@ -273,6 +306,7 @@ async def _process_material(
                 vectors,
                 material_id=material_id,
                 version=version,
+                fingerprint=identity.fingerprint,
             )
             await conn.execute(
                 "update materials set version=%s,storage_path=%s, "
@@ -321,6 +355,8 @@ async def process_post(
             return await _process_post(conn, user_id, post_id, embeddings=embeddings)
         except ProcessingSuperseded:
             return "superseded"
+        except EmbeddingsConfigError as error:
+            raise classify(error) from None
 
 
 async def _process_post(
@@ -339,6 +375,7 @@ async def _process_post(
     if p is None:
         return "missing"
     work = snapshot(user_id, post_id, "posts", p)
+    identity = embeddings.identity
     body = p["body"] or ""
     if looks_like_html(body):
         body = html_to_text(body)
@@ -352,12 +389,24 @@ async def _process_post(
         async with publication(conn, work):
             await complete(conn, work)
         return "empty"
-    if await _current_texts(conn, user_id, "post_id", post_id) == [d.text for d in drafts]:
+    current = await _current_texts(conn, user_id, "post_id", post_id)
+    if _reusable(current, drafts, identity.fingerprint):
         async with publication(conn, work):
+            require_identity(embeddings, identity)
             await complete(conn, work)
         return "unchanged"
+    require_identity(embeddings, identity)
     vectors = await _embed(embeddings, [d.text for d in drafts])
     async with publication(conn, work):
-        await _write_chunks(conn, user_id, p["course_id"], drafts, vectors, post_id=post_id)
+        require_identity(embeddings, identity)
+        await _write_chunks(
+            conn,
+            user_id,
+            p["course_id"],
+            drafts,
+            vectors,
+            post_id=post_id,
+            fingerprint=identity.fingerprint,
+        )
         await complete(conn, work)
     return "done"
