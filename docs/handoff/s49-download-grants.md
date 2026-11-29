@@ -1,6 +1,6 @@
 # S49 review checkpoint — 2026-11-28
 
-Feature: `codex/s49-download-grants`, based on foundation `dbbade0` (PR34). User now requires
+Feature: `codex/s49-download-grants`, verified commit `edb987e`, [PR35](https://github.com/hariumapathy/hackumass-lms-agent/pull/35), based on foundation `dbbade0` (PR34). User now requires
 one branch per feature and sequential planning/TDD with real dev-server checks before/after.
 Stack S49's PR against `codex/post-hackathon-implementation`; keep main unchanged.
 
@@ -29,7 +29,7 @@ An initial browser run was blocked by the existing Next dev lock; stopping3001 a
 mock suite succeeded. Never run two Next dev servers in the same checkout simultaneously.
 
 Next, in order:
-1. Commit/push this verified feature and open/update its stacked PR; verify remote SHA.
+1. S49 is committed/pushed and PR35 targets the foundation branch. Review it without merging main; the remote feature SHA was verified.
 2. Start RS07 embedding provenance as the next individual spec/feature branch: inspect current
    provider/index identity and fake/real vector mixing before designing migration/cutover tests.
 3. Continue remaining storage/recovery/deployment stages, then product integrations/course chats/UI.
