@@ -8,10 +8,10 @@
 - Before/after local app checks: production3000/API8000, actual dev3001 desktop/phone, synthetic authenticated API ownership check; account cleaned.0008 additive locally, no imported data reset. Worker paused through fixtures and restarted afterward.
 
 ## In progress
-- S49 PR35 and S50 PR36 CI both green. S51 verified on its own branch:21 new regressions, full815 backend/1 optional skip,102 frontend/6 browser, static checks green; private fingerprint excluded from public API.0009 nullable/no-backfill applied with imports retained. Real before/after dev/API/browser checks passed; worker restarted after fixtures. Commit/push/stacked review next.
+- S49 PR35 and S50 PR36 CI both green. S51 verified on its own branch:21 new regressions, full815 backend/1 optional skip,102 frontend/6 browser, static checks green; private fingerprint excluded from public API.0009 nullable/no-backfill applied with imports retained. Real before/after dev/API/browser checks passed; worker restarted after fixtures. Pushed f3d3d0b in stacked draft PR37; backend/web CI green.
 
 ## Next
-1. Push S51/stacked PR against S50 and verify remote/CI. Main unchanged; dev3001/API8000/worker available.
+1. Review S51 PR37 against S50, then begin the separate S52 planning/TDD cycle. Main unchanged; dev3001/API8000/worker available.
 2. S52 separately planned, consented staged backfill/cutover. Never infer legacy vectors or automatically spend on private content. Keep Gemini; provider cost work deferred.
 3. Remaining storage/recovery/deployment gates, Google/onboarding/integrations, scoped chats/memory/UI and invited pilot remain pending.
 

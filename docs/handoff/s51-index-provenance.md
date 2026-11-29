@@ -1,6 +1,7 @@
 # S51 checkpoint — 2026-11-28
 
 Branch `codex/s51-index-provenance`, based on S50 `1659ac5` (PR36, both CI jobs passed).
+Code `f3d3d0b` is pushed in [draft PR37](https://github.com/hariumapathy/hackumass-lms-agent/pull/37); backend and web CI passed at that commit.
 Stack review against `codex/s50-embedding-contract`; do not merge main. Prior layers are PR35
 (download grants) and PR34 (foundation). User requires one feature per branch and planned TDD
 with actual dev-server checks before/after.
@@ -26,7 +27,7 @@ Real dev3001, production demo3000 and API8000 remain available. Screenshots are 
 No paid-model/live-platform verification claimed. Keep runtime secrets ignored/separate.
 
 Next:
-1. Commit/push S51 and open its stacked PR; verify remote SHA and CI.
+1. Review S51 PR37 with the preceding stacked layers; keep main unchanged.
 2. S52: separately design consented staged backfill/cutover, preserving source snapshots,
    current evidence/citation IDs, budgets/stops and rollback. Never guess old identity or silently
    send all private legacy text to a provider. Legacy semantic coverage stays intentionally absent;
