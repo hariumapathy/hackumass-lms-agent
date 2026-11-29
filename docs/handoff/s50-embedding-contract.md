@@ -1,6 +1,6 @@
 # S50 checkpoint — 2026-11-28
 
-`codex/s50-embedding-contract` is based on S49 `14ac15b` (PR35, both GitHub checks passed).
+`codex/s50-embedding-contract`, verified feature commit `5d7679b`, [PR36](https://github.com/hariumapathy/hackumass-lms-agent/pull/36), is based on S49 `14ac15b` (PR35, both GitHub checks passed).
 S49 itself is stacked on the foundation PR34. Main stays unchanged. Keep one feature per branch.
 
 S50 adds immutable public embedding identities and strict response/vector/batch validation;
@@ -20,8 +20,8 @@ authenticated API ownership check is documented separately; do not imply fresh r
 verification. Runtime configuration remains ignored and independent of the web config file.
 
 Next:
-1. Commit/push verified S50 and open its stacked PR against `codex/s49-download-grants`;
-   verify remote head/CI before beginning the next feature. All local checks above are complete.
+1. S50 is committed/pushed in PR36 against S49; remote feature SHA verified. Check latest CI
+   before beginning the next feature. All local checks above are complete.
 2. S51: persisted embedding identity/query filtering and unchanged-content generation binding,
    then a separately reviewed backfill/cutover feature. Read RS07/P04 before its spec/test/design.
    Do not label legacy vectors with today's provider or auto-re-embed private data.

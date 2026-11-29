@@ -8,10 +8,10 @@
 - Before/after local app checks: production3000/API8000, actual dev3001 desktop/phone, synthetic authenticated API ownership check; account cleaned.0008 additive locally, no imported data reset. Worker paused through fixtures and restarted afterward.
 
 ## In progress
-- S49 PR35 backend/web CI both passed. S50 embedding identity/vector contract verified on its own branch:24 new tests/full794 backend1skip,102 frontend/6 browser, static checks green. No migration/provider change; legacy provenance remains unresolved until persisted/query generation work. Before/after real dev/server checks passed; commit/push/stacked PR next. Main unchanged.
+- S49 PR35 backend/web CI both passed. S50 embedding identity/vector contract verified on its own branch:24 new tests/full794 backend1skip,102 frontend/6 browser, static checks green. No migration/provider change; legacy provenance remains unresolved until persisted/query generation work. Before/after real dev/server checks passed; feature commit5d7679b pushed in PR36 against S49. Main unchanged.
 
 ## Next
-1. Push S50 and open its stacked review against S49; real dev server3001/API8000/worker are available.
+1. Check PR36 CI/review against S49; real dev server3001/API8000/worker are available.
 2. Next: S51 persisted embedding/query generation enforcement (RS07), then safe backfill/cutover and remaining storage/recovery/deployment gates. Follow one feature branch and sequential spec/cases/design/plan/red/code/check cycle; keep Gemini.
 3. Later: Google/onboarding/integrations, course chats/projects/memory, modern responsive UI and invited pilot. No claim these are implemented.
 
