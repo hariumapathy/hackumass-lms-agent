@@ -14,7 +14,7 @@ from psycopg import AsyncConnection
 from pydantic import BaseModel
 
 from app.connectors.base import AuthExpired, DownloadRef, NMaterial, SourceSuperseded, TranscriptCue
-from app.core.embeddings import BATCH_SIZE, EmbeddingProvider, to_pgvector
+from app.core.embeddings import BATCH_SIZE, EmbeddingProvider, to_pgvector, validate_vectors
 from app.db.repositories import sync as repo
 from app.sync.access import require_current
 from app.sync.access import snapshot as connection_snapshot
@@ -108,7 +108,10 @@ async def _current_texts(conn: AsyncConnection[Any], user_id: UUID, col: str, pa
 async def _embed(embeddings: EmbeddingProvider, texts: list[str]) -> list[list[float]]:
     out: list[list[float]] = []
     for i in range(0, len(texts), BATCH_SIZE):  # rule 7: batches of 100
-        out.extend(await embeddings.embed(texts[i : i + BATCH_SIZE]))
+        batch = texts[i : i + BATCH_SIZE]
+        vectors = await embeddings.embed(batch)
+        validate_vectors(vectors, len(batch))
+        out.extend(vectors)
     return out
 
 

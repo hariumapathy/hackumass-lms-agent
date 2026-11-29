@@ -110,3 +110,13 @@ redirect checks preserve full-origin boundaries (including explicit port0), boun
 restore bearer after crossing origins. Cached inline processing after disconnect still works.
 Dev browser/API before/after checks passed; no real LMS availability claim. Full SSRF policy and
 Storage orphans remain separate gates.
+
+## Embedding output contract — S50 review branch, 2026-11-28
+
+Synthetic responses reproduced invalid vectors publishing, extra/misaligned batch outputs,
+and processor errors after unnecessary candidate upload. S50 validates count/index/shape/numeric
+and normalized-vector contracts before upload and final serialization; query failures retain
+text-search fallback.24 new cases/full794 backend pass,1 optional Storage skip; frontend102/6
+browser/static and before/after real dev checks passed. Public provider identities are explicit,
+but legacy chunk provenance is not yet persisted or filtered. RS07 remains open for that next
+feature; no real provider/private-data re-embedding was run.

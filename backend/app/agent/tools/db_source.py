@@ -17,7 +17,7 @@ from app.agent.tools.courses import CourseRef
 from app.agent.tools.coverage import ConnectionState
 from app.agent.tools.data import ChangeRow, ChunkRow, ItemRow, SyncOutcome
 from app.core.change_text import change_summary
-from app.core.embeddings import EmbeddingProvider, to_pgvector
+from app.core.embeddings import EmbeddingProvider, to_pgvector, validate_vectors
 from app.db.repositories import agent as repo
 from app.db.repositories import sync as sync_repo
 
@@ -82,11 +82,12 @@ class DbToolData:
         if self._embedder is None:
             return None
         try:
-            vec = (await asyncio.wait_for(self._embedder.embed([query]), timeout=8))[0]
+            vectors = await asyncio.wait_for(self._embedder.embed([query]), timeout=8)
+            validate_vectors(vectors, 1)
+            return to_pgvector(vectors[0])
         except Exception as exc:  # noqa: BLE001 - fall back to full-text search
             log.warning("query embedding failed: %s", type(exc).__name__)
             return None
-        return to_pgvector(vec)
 
     async def search(
         self, query: str, course_id: UUID | None, kind: str, source: str | None, k: int
