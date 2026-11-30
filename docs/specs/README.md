@@ -74,6 +74,8 @@ All specs below start as `Draft`. Review and mark `Ready` during hours 0–2 (St
 | S51 | [Persisted/query vector provenance](S51-index-provenance.md) | Verified on its own feature branch;21 new cases; consented backfill/cutover remains separate |
 | S52 | [Bounded backfill preview](S52-backfill-preview.md) | Verified on own branch;27 cases; metadata-only, execution/cutover separate |
 
+| S53 | [Approved embedding staging](S53-embedding-staging.md) | Verified on own branch;45 cases plus actual local Storage smoke; encrypted staging only, live cutover separate |
+
 ## Cross-cutting rules (apply to every spec)
 - [AGENTS.md non-negotiable rules](../../AGENTS.md#non-negotiable-rules)
 - Every table has `user_id` + Row Level Security; every query and tool is scoped to the authenticated user.

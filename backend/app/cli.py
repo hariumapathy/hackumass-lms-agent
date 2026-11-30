@@ -252,9 +252,92 @@ def _embedding_preview(argv: list[str]) -> int:
     return _run_async(run())
 
 
+def _embedding_stage(argv: list[str]) -> int:
+    from uuid import UUID
+
+    from app.db.embedding_staging import DIGEST
+
+    parser = argparse.ArgumentParser(prog="app embedding-backfill-stage")
+    parser.add_argument("--user-id", required=True, type=UUID)
+    parser.add_argument("--course-id", type=UUID)
+    parser.add_argument("--target-provider", required=True, choices=["fake", "gemini"])
+    parser.add_argument("--approve-embedding-spend", action="store_true", required=True)
+
+    def digest(value: str) -> str:
+        if not DIGEST.fullmatch(value):
+            raise argparse.ArgumentTypeError("Expected a complete preview digest.")
+        return value
+
+    def bounded(maximum: int):
+        def parse(value: str) -> int:
+            try:
+                result = int(value)
+            except ValueError:
+                raise argparse.ArgumentTypeError("Expected a positive integer.") from None
+            if not 1 <= result <= maximum:
+                raise argparse.ArgumentTypeError(f"Expected a value between 1 and {maximum}.")
+            return result
+
+        return parse
+
+    parser.add_argument("--expected-preview-digest", required=True, type=digest)
+    parser.add_argument("--max-chunks", type=bounded(500), default=100)
+    parser.add_argument("--max-bytes", type=bounded(10485760), default=1048576)
+    opts = parser.parse_args(argv)
+
+    async def run() -> int:
+        import psycopg
+        from psycopg.rows import dict_row
+
+        from app.core.crypto import get_fernet
+        from app.core.embeddings import describe_embeddings, get_embeddings
+        from app.core.settings import get_settings
+        from app.db.embedding_preview import PreviewLimits
+        from app.db.embedding_staging import get_staging_storage, stage_embeddings
+
+        try:
+            if get_settings().app_env == "production" and opts.target_provider == "fake":
+                raise ValueError("Synthetic staging is unavailable in production.")
+            settings = get_settings().model_copy(
+                update={"embeddings_provider": opts.target_provider}
+            )
+            target = describe_embeddings(opts.target_provider)
+            fernet, storage = get_fernet(), get_staging_storage()
+            async with await psycopg.AsyncConnection.connect(
+                settings.database_url,
+                autocommit=True,
+                row_factory=dict_row,  # type: ignore[arg-type]
+                connect_timeout=5,
+                options="-c statement_timeout=5000",
+            ) as conn:
+                result = await stage_embeddings(
+                    conn,
+                    opts.user_id,
+                    target,
+                    expected_digest=opts.expected_preview_digest,
+                    approved=opts.approve_embedding_spend,
+                    course_id=opts.course_id,
+                    limits=PreviewLimits(opts.max_chunks, opts.max_bytes),
+                    provider_factory=lambda: get_embeddings(settings, max_retries=0),
+                    storage=storage,
+                    fernet=fernet,
+                )
+        except Exception:
+            print(
+                "Staging unavailable. Check the approved preview and configuration.",
+                file=sys.stderr,
+            )
+            return 1
+        print(json.dumps(result, sort_keys=True, indent=2))
+        return 0
+
+    return _run_async(run())
+
+
 COMMANDS = {
     "openapi": lambda _argv: _openapi(),
     "embedding-backfill-preview": _embedding_preview,
+    "embedding-backfill-stage": _embedding_stage,
     "seed": _seed,
     "worker": _worker,
     "retry-processing": _retry_processing,

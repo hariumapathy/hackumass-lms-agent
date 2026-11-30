@@ -130,3 +130,15 @@ also reproduced identity mutation during unchanged-read completion; both materia
 now validate inside their guarded completion.21 new cases/full815 backend pass,1 optional Storage
 skip;102 frontend/6 browser/static and before/after dev checks passed. No private-data backfill or
 paid-provider call was run; consented migration/cutover and filtered ANN recall remain open gates.
+
+## Embedding staging review — S53 branch, 2026-11-30
+
+Synthetic review regressions, not fresh live Canvas findings: mutable provider output could
+poison an earlier batch; identity could change during awaited preflight; a CLI override could
+stage fake vectors in production; known duplicate upload errors could delete a pre-existing
+object; and redirects could be reported as successful upload or followed by an injected client.
+Eight additional red cases reproduced these before fixes. Copied/fully validated vectors,
+immediate identity checks, production refusal, strict conflict ownership and explicit no-redirect
+2xx transport now cover them.45 new tests/full887 backend pass; actual local Storage synthetic
+stage/replay/clear-data passed. Atomic live cutover is still separate; no real student content was
+re-embedded by these checks.
