@@ -8,10 +8,10 @@
 - Real LOCAL Storage synthetic round trip passed stage/encryption/replay/unchanged evidence/clear-data purge; only its fresh UUID account/objects removed. Real dev/API before/after passed; desktop/375px phone controls/overflow pass. API/worker restarted after fixture suite; no retained data reset or paid/live-platform calls.
 
 ## In progress
-- Commit/push S53 and stacked draft review against S52; main unchanged. No live index cutover is implemented.
+- Code4fadb3b pushed in draft PR39 against S52; remote SHA verified. Latest CI/review checkpoint; main unchanged. No live index cutover is implemented.
 
 ## Next
-1. Push S53/stacked PR and verify latest remote SHA/CI; Hari reviews from its branch.
+1. Hari reviews draft PR39 from codex/s53-embedding-staging; verify latest CI before merge.
 2. Separately specify/test/design atomic live cutover and rollback with fresh source/chunk/account/identity checks and preserved citations/stops. A staged object never authorizes publication by itself.
 3. Remaining storage orphan/stale-worker/deployment/backup gates; then Google/onboarding/integrations, scoped chats/memory/UI and invited pilot. Keep Gemini; provider-cost work deferred.
 
