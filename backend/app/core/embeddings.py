@@ -4,7 +4,7 @@
 - `GeminiEmbeddings` (default): `gemini-embedding-001` through Google's OpenAI-compatible endpoint
   at 1536 dims, L2-normalized (Google only pre-normalizes 3072-dim output).
 Never mix providers in one database: switching provider means re-embedding everything.
-S50 exposes identity/validates vectors; persisted generation enforcement is still a separate gate.
+S50 validates vectors; S51 persists and filters identity; S52 previews legacy backfill.
 """
 
 import asyncio
@@ -98,11 +98,13 @@ class FakeEmbeddings:
     """Same text -> same vector; 1536 dims; unit length. No network."""
 
     name = "fake"
+    model = "sha256-gauss-py-v1"
+    adapter = "local"
     dim = EMBEDDING_DIM
 
     @property
     def identity(self) -> EmbeddingIdentity:
-        return EmbeddingIdentity("fake", "sha256-gauss-py-v1", "local", self.dim)
+        return EmbeddingIdentity(self.name, self.model, self.adapter, self.dim)
 
     def embed_one(self, text: str) -> list[float]:
         seed = int.from_bytes(hashlib.sha256(text.encode("utf-8")).digest()[:8], "big")
@@ -187,6 +189,22 @@ class GeminiEmbeddings:
         finally:
             if self._client is None:
                 await client.aclose()
+
+
+def describe_embeddings(provider: str) -> EmbeddingIdentity:
+    """Default adapter metadata only: no instance, credentials or network client."""
+    if provider == "fake":
+        return EmbeddingIdentity(
+            FakeEmbeddings.name, FakeEmbeddings.model, FakeEmbeddings.adapter, FakeEmbeddings.dim
+        )
+    if provider == "gemini":
+        return EmbeddingIdentity(
+            GeminiEmbeddings.name,
+            GeminiEmbeddings.model,
+            GeminiEmbeddings.base_url,
+            GeminiEmbeddings.dim,
+        )
+    raise EmbeddingsConfigError("Unsupported embedding preview target.")
 
 
 def get_embeddings(settings: Settings | None = None, *, max_retries: int = 4) -> EmbeddingProvider:
