@@ -1,31 +1,30 @@
 # Neal: progress
 
-**Branch:** `post-hackathon-plan/changes` · **Role:** post-hackathon planning/audit coordinator · **Updated:** 2026-11-23
+**Branch:** `codex/post-hackathon-implementation` · **Role:** post-hackathon implementation coordinator · **Updated:** 2026-11-27
 
 ## Done
-- Fetched main `be13793`, confirmed clean start and created the user-requested planning branch.
-- Coordinated three source audits and cross-reviews; wrote [design, implementation/test plans and cost scenarios](../post-hackathon/README.md).
-- Existing baseline: backend offline 419 pass / 1 skip / 96 integration deselected; frontend 92 pass; backend/frontend lint/format/types pass. No application changes or fresh live/DB/load checks.
-- Added user-requested General/course/project chat, server-enforced context, controlled memory and student-first maroon responsive UX plans (P15/P16); researched UI skills, none installed.
-- Corrected documentation entry points that still claimed no code/Stage 0. Historical hackathon changes remain on main.
+- Planning/audit packet and user-authorized overnight workflow; Gemini retained.
+- S37 production startup guards `87617f2`; S38 JWT issuer checks `9c74f17`; S39 account/cache/request isolation `a12f52c`, all pushed.
+- S40 resumable data/file/job cleanup and old-work barriers committed/pushed `6b970ee`. Backend588 + separately optional local Storage round-trip; frontend102,6 browser E2E, build/static checks green.
 
 ## In progress
-- Planning packet ready for user/team review. All P00–P16 packages remain Draft, not Ready for implementation.
+- Review branch unmerged. S46 pushed3019d40/S47 pushed50b1998. S48 processing publication now verified:35 new cases, latest748 backend/1 optional skip,102 frontend; static checks green. Private revisions excluded from public OpenAPI. Additive0007 applied without resetting imports; API/worker reloaded after fixtures.
 
 ## Next
-1. Review scale/budget, minimum hosted platforms, identity eligibility, professor scope and calendar directions.
-2. Assign external Google/UMass/provider approval and billing/support/incident owners.
-3. After implementation go-ahead, prepare Ready specs/contracts and start isolation/deletion + sync correctness/recovery, with tests before code and separate feature commits.
+1. Push S48/update draft PR34 for friend review; main remains untouched.
+2. S49 external-download credential/connection fencing; cached organizing remains allowed. Then remaining embedding/setup/integration/UI gates. Keep Gemini; defer provider/cost work.
+3. Maintain running demo, exact evidence and one-feature commits/handoff.
 
 ## Blocked on / needs from others
-- Product/policy choices and approval owners in the [review table](../post-hackathon/README.md#review-decisions).
-- Hosted Gradescope/Piazza access is not implemented; Google restricted-scope approval/assessment gates Gmail. No assumed institutional agreement.
+- No blocker for independent fixes. External Google/provider/institutional approvals remain later gates; keep Gemini. Storage fault orphan reconciliation/backup restore remains a deployment gate.
 
 ## Contract change proposals
-- Draft only: preferences/capabilities, provider grants/scopes, per-class cursors/watch leases, processing/index generations, embedding identity, usage ledger and deletion fencing. No contracts changed.
+- S48 additive0007 private parent/source-intent revisions and triggers; old unproven pending payloads require recovery. Internal model fields excluded from serialization; no public API/SSE/seed changes. Review before merge.
+- S46 private connection_secrets revision/rotation/invalidation0006 and bound internal job args; no public API/SSE/seed fields changed. Review branch only.
+- S40 additive internal account_data_state migration0003 is built/tested on review branch; review before merge. Public API/SSE/seed fields unchanged.
 
 ## Notes for other agents
-- [Handoff](../post-hackathon/handoff.md) is current. This is a planning-only review branch: no code, deploy, reset, purchase or self-merge.
-- Use code/newest devlog; old progress/spec stages are historical. Protect existing local imports and ignored secrets.
-- Node default18 cannot build Next16; audit used installed Node26 and `NODE_OPTIONS=--no-experimental-webstorage`; uv for Python.
-- No runtime/UI changes, so no server restart this phase. Future approved changes should be served and browser-verified before handoff.
+- Latest [checkpoint](../handoff/overnight-2026-11-24.md) supersedes older planning-only handoff. User now permits discretionary merges; hold related foundations until integrated gates pass. Defer model-cost/provider work; keep Gemini.
+- Existing imports preserved; only additive migration applied, no reset/seed. Session advisory locks need direct/session pooling. Scoped API/login sessions admit8 against pool10; DB tool leases serialize.
+- Use installed Node26 and NODE_OPTIONS=--no-experimental-webstorage, pinned pnpm, uv. Keep ignored secrets/private content out of logs/git.
+- Web localhost:3000 and API127.0.0.1:8000 HTTP smoke pass; supplied Gemini credential configured in ignored .env and real synthetic app G01 passed. Worker paused through final748-pass suite, then restarted; no fresh live-platform/provider check.
