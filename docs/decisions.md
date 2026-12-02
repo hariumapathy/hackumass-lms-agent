@@ -86,3 +86,5 @@ _Still in planning — stack, roles and final MVP scope not yet locked. See [06-
 - 2026-11-28 (S51): nullable private chunk fingerprint with no inferred default/backfill; stamp newly generated stable identities, pair query vector/identity and filter vector candidates before limits while retaining lexical evidence. Unknown/mismatched unchanged embeddings stop without automatic spend.0009 additive; consented cutover remains separate.
 
 - 2026-11-28 (S52): split consented backfill into a bounded metadata-only read-only preview first; no provider/Storage/queue/data writes, partial output, automatic spend or apply capability. Snapshot hashes do not authorize cutover; execution requires a subsequent reviewed spec.
+
+- 2026-11-30 (S53): approved exact-preview staging stores only authenticated encrypted metadata/vectors under the account purge prefix; bounded calls/retries0, fresh fences, validated replay and strict no-redirect2xx uploads. No live-index/schema mutation; definite duplicate conflicts preserve existing objects. Cutover/rollback remains separate.
