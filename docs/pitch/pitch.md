@@ -63,8 +63,9 @@ See [hackathon.md → Judging criteria](../hackathon.md#judging-criteria--how-we
 | Indexing intent recovery (S44) | Review branch only: committed sources keep private encrypted work across fetch/queue failure; replay-safe delivery tested; processing retries/publication gates remain |
 | Failed processing repair (S45) | Review branch only: bounded retries, safe stop categories, scoped operator/legacy recovery; S48 covers publication; external-download authorization remains |
 | Source import/disconnect races (S46) | Review branch only: serialized platform imports, credential-bound jobs and transactional source/status fences;30 synthetic regressions, no new live-platform verification; S48 covers processing publication |
-| Processing publication (S48) | Review branch only: stale source/intent generations cannot replace chunks/pointers/status; immutable upload attempts and atomic DB completion;35 synthetic regressions, external-download grant fencing remains next |
+| Processing publication (S48) | Review branch only: stale source/intent generations cannot replace chunks/pointers/status; immutable upload attempts and atomic DB completion;35 synthetic regressions; S49 handles download grant fencing |
 | Download credentials (S49) | Separate review branch: captured grant/checkpointed GETs and guarded publication;22 synthetic cases plus before/after local dev checks; no fresh live-platform validation |
-| Embedding contract (S50) | Separate review branch: explicit provider identity and malformed-output guards before upload/SQL;24 new cases; persisted provenance/query filtering and backfill remain next |
+| Embedding contract (S50) | Separate review branch: explicit provider identity and malformed-output guards before upload/SQL;24 new cases; S51 handles persisted/query provenance and backfill remains pending |
+| Vector provenance (S51) | Separate review branch: only matching known query/index spaces produce vector candidates; lexical legacy evidence retained;21 cases, consented backfill/cutover still pending |
 | Echo360 lecture recordings (S15) | ⬜ stretch; hidden in the app (no connector) |
 | _everything else_ | ⬜ in progress, see [specs](../specs/README.md) |

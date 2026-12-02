@@ -24,7 +24,7 @@ Query embedding count, validation and serialization are inside the existing text
 A broken query provider therefore cannot disable lexical search or log private query/response text.
 
 No migration or automatic re-embedding occurs in this feature. Existing vectors have no proven
-identity merely because the current provider now exposes a descriptor. The next feature must
-persist identities/generations, bind queries/unchanged-content decisions and plan a safe backfill
-and cutover; unknown legacy vectors must not be guessed to be Gemini or fake. Until then RS07
+identity merely because the current provider now exposes a descriptor. S51 now persists fingerprints and binds query/unchanged-content decisions on its dependent
+review branch. A separately approved backfill/cutover is still required; unknown legacy vectors
+must not be guessed to be Gemini or fake. Until that migration is verified, RS07
 remains a launch gate. This change makes no claims about semantic answer quality or provider cost.

@@ -24,7 +24,7 @@ from psycopg import AsyncConnection
 from psycopg.types.json import Jsonb
 
 from app.core.clock import Clock, SystemClock
-from app.core.embeddings import EmbeddingProvider, to_pgvector
+from app.core.embeddings import EmbeddingProvider, require_identity, to_pgvector, validate_vectors
 from app.core.hashing import content_hash
 from app.db.repositories.profiles import delete_user_data
 from app.db.seed_dates import resolve
@@ -485,7 +485,9 @@ class _Loader:
                     )
         return drafts
 
-    async def chunks(self, drafts: list[_ChunkDraft], vectors: list[list[float]]) -> None:
+    async def chunks(
+        self, drafts: list[_ChunkDraft], vectors: list[list[float]], fingerprint: str
+    ) -> None:
         for d, vec in zip(drafts, vectors, strict=True):
             mat_id = (
                 self.id(f"material/{d.course_key}/{d.material_key}") if d.material_key else None
@@ -493,8 +495,8 @@ class _Loader:
             post_id = self.id(f"post/{d.post_key}") if d.post_key else None
             row = await self.exec(
                 "insert into chunks (user_id, course_id, material_id, post_id, material_version, "
-                "text, page, start_s, end_s, token_count, embedding) "
-                "values (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s::extensions.vector) returning id",
+                "text, page, start_s, end_s, token_count, embedding, embedding_fingerprint) "
+                "values (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s::extensions.vector,%s) returning id",
                 (
                     self.user_id,
                     self.id(f"course/{d.course_key}"),
@@ -507,6 +509,7 @@ class _Loader:
                     d.end_s,
                     approx_tokens(d.text),
                     to_pgvector(vec),
+                    fingerprint,
                 ),
             )
             self.chunk_ids[d.ref] = row["id"]
@@ -697,8 +700,11 @@ async def seed_user(
         post_drafts = await loader.posts()
         material_drafts = await loader.materials()
         drafts = material_drafts + post_drafts
+        identity = embedder.identity
         vectors = await embedder.embed([d.text for d in drafts])
-        await loader.chunks(drafts, vectors)
+        validate_vectors(vectors, len(drafts))
+        require_identity(embedder, identity)
+        await loader.chunks(drafts, vectors, identity.fingerprint)
         await loader.changes()
         await loader.study()
         await loader.conversations()

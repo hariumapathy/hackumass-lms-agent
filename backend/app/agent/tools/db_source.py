@@ -9,6 +9,7 @@ import asyncio
 import logging
 from collections.abc import Callable
 from contextlib import AbstractAsyncContextManager
+from dataclasses import dataclass
 from datetime import datetime
 from typing import Any
 from uuid import UUID
@@ -17,11 +18,18 @@ from app.agent.tools.courses import CourseRef
 from app.agent.tools.coverage import ConnectionState
 from app.agent.tools.data import ChangeRow, ChunkRow, ItemRow, SyncOutcome
 from app.core.change_text import change_summary
-from app.core.embeddings import EmbeddingProvider, to_pgvector, validate_vectors
+from app.core.embeddings import EmbeddingProvider, require_identity, to_pgvector, validate_vectors
 from app.db.repositories import agent as repo
 from app.db.repositories import sync as sync_repo
 
 log = logging.getLogger(__name__)
+
+
+@dataclass(frozen=True)
+class QueryEmbedding:
+    vector: str
+    fingerprint: str
+
 
 ConnectionFactory = Callable[[], AbstractAsyncContextManager[Any]]
 
@@ -78,13 +86,15 @@ class DbToolData:
             for r in rows
         ]
 
-    async def _embed(self, query: str) -> str | None:
+    async def _embed(self, query: str) -> QueryEmbedding | None:
         if self._embedder is None:
             return None
         try:
+            identity = self._embedder.identity
             vectors = await asyncio.wait_for(self._embedder.embed([query]), timeout=8)
             validate_vectors(vectors, 1)
-            return to_pgvector(vectors[0])
+            require_identity(self._embedder, identity)
+            return QueryEmbedding(to_pgvector(vectors[0]), identity.fingerprint)
         except Exception as exc:  # noqa: BLE001 - fall back to full-text search
             log.warning("query embedding failed: %s", type(exc).__name__)
             return None
@@ -95,7 +105,15 @@ class DbToolData:
         vec = await self._embed(query)
         async with self._connection() as conn:
             rows = await repo.search_chunks(
-                conn, self.user_id, query, vec, course_id, kind, source, k
+                conn,
+                self.user_id,
+                query,
+                vec.vector if vec else None,
+                course_id,
+                kind,
+                source,
+                k,
+                query_fingerprint=vec.fingerprint if vec else None,
             )
         return [ChunkRow.model_validate(r) for r in rows]
 

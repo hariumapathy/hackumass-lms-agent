@@ -1,7 +1,7 @@
 # Processing publication fences — S48
 
 Review branch only. This is the publication portion of RS06; external-download authorization
-after disconnect/replacement remains S49. Keep Gemini; no provider/dependency change is needed.
+after disconnect/replacement is handled separately by [S49](download-grants.md). Keep Gemini; no provider/dependency change is needed.
 
 ## What is protected
 
@@ -60,7 +60,7 @@ fails may remain unreferenced; ambiguous uploads and orphan reconciliation remai
 Do not delete a winning/referenced object during loser cleanup. The current file viewer uses the
 published pointer; this change does not add historical byte snapshots to citations.
 
-S49 must prevent new external reads with absent/replaced credentials. Cached owned content may
+S49 adds captured-grant admission/publication checks for external reads with absent/replaced credentials. Cached owned content may
 still be organized after disconnect per S46 policy. Download SSRF controls, active stale-worker
 takeover, embedding provenance and the broader deployment plan remain separate work. No fresh
 real-platform or paid-provider verification is implied by synthetic concurrency tests.

@@ -80,6 +80,12 @@ class EmbeddingProvider(Protocol):
     async def embed(self, texts: list[str]) -> list[list[float]]: ...
 
 
+def require_identity(provider: EmbeddingProvider, identity: EmbeddingIdentity) -> None:
+    """Never label generated vectors using a later, changed provider configuration."""
+    if provider.identity != identity:
+        raise EmbeddingsConfigError("Embedding configuration changed while preparing content.")
+
+
 def _normalize(vec: list[float]) -> list[float]:
     _numeric_vector(vec, len(vec))
     norm = math.hypot(*vec)
