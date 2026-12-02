@@ -1,6 +1,6 @@
 # Neal: progress
 
-**Branch:** `codex/merge-cleanup-2026-12-02` · **Role:** post-hackathon implementation · **Updated:** 2026-12-02
+**Checkout after finalization:** `main` (consolidation used `codex/merge-cleanup-2026-12-02`) · **Role:** post-hackathon implementation · **Updated:** 2026-12-02
 
 ## Done
 - Planning PR33 and implementation PR34–PR39/S37–S53 merged main on2026-12-02 by explicit user authorization. Existing feature handoffs preserve historical evidence.
@@ -8,10 +8,10 @@
 - Real LOCAL Storage synthetic round trip passed stage/encryption/replay/unchanged evidence/clear-data purge; only its fresh UUID account/objects removed. Real dev/API before/after passed; desktop/375px phone controls/overflow pass. API/worker restarted after fixture suite; no retained data reset or paid/live-platform calls.
 
 ## In progress
-- Completed consolidation/cleanup: PR33–PR40 merged main, all29 old GitHub heads deleted only after fresh exact-tip ancestry checks; all history retained. Final docs PR will delete the temporary cleanup branch, then local main fast-forward/remote CI verification.
+- No application feature in progress. PR33–PR40 merged main; all29 old GitHub heads deleted after exact-tip ancestry checks, all history retained. PR41 records final outcomes; finalization removes its temporary branch and fast-forwards local main.
 
 ## Next
-1. Verify final docs PR/main CI and GitHub inventory contains only main; local main clean/up to date.
+1. Begin the next Ready feature from updated main on a new feature branch; finalization checks PR41/main CI and main-only remote inventory.
 2. Resume separately specified live-index cutover/rollback.10 core launch workstreams plus5 expansion packages remain (docs/deployment/launch-readiness.md); merge is not student launch.
 3. Keep Gemini; future features follow separate Ready specs/TDD/branches/review. Historical personal branch names can be recreated from updated main as needed.
 
