@@ -1,6 +1,6 @@
 # Neal: progress
 
-**Branch:** `codex/s49-download-grants` · **Role:** post-hackathon implementation · **Updated:** 2026-11-28
+**Branch:** `codex/s50-embedding-contract` · **Role:** post-hackathon implementation · **Updated:** 2026-11-28
 
 ## Done
 - Foundation S37–S48 pushed through `dbbade0` on `codex/post-hackathon-implementation`, draft PR34; unmerged.
@@ -8,11 +8,11 @@
 - Before/after local app checks: production3000/API8000, actual dev3001 desktop/phone, synthetic authenticated API ownership check; account cleaned.0008 additive locally, no imported data reset. Worker paused through fixtures and restarted afterward.
 
 ## In progress
-- S49 implementation complete and pushed for review; no uncommitted code. Main remains unchanged.
+- S49 PR35 backend/web CI both passed. S50 embedding identity/vector contract verified on its own branch:24 new tests/full794 backend1skip,102 frontend/6 browser, static checks green. No migration/provider change; legacy provenance remains unresolved until persisted/query generation work. Before/after real dev/server checks passed; feature commit5d7679b pushed in PR36 against S49. Main unchanged.
 
 ## Next
-1. Review PR35 while preserving the foundation dependency; real dev server available on3001.
-2. Next feature/stage: embedding provenance (RS07), then remaining storage/recovery/deployment gates. Follow one feature branch and sequential spec/cases/design/plan/red/code/check cycle; keep Gemini.
+1. Check PR36 CI/review against S49; real dev server3001/API8000/worker are available.
+2. Next: S51 persisted embedding/query generation enforcement (RS07), then safe backfill/cutover and remaining storage/recovery/deployment gates. Follow one feature branch and sequential spec/cases/design/plan/red/code/check cycle; keep Gemini.
 3. Later: Google/onboarding/integrations, course chats/projects/memory, modern responsive UI and invited pilot. No claim these are implemented.
 
 ## Blocked on / needs from others
@@ -23,7 +23,7 @@
 - Foundation0003–0007 schema changes still require review before merge; see per-feature specs/runbooks.
 
 ## Notes for other agents
-- See `docs/handoff/s49-download-grants.md`; earlier checkpoint covers foundation history.
+- See `docs/handoff/s50-embedding-contract.md`; earlier checkpoint covers foundation history.
 - Pause workers for shared DB fixtures. One Next dev server per checkout: stop real3001 while mock E2E starts3100, then restart it.
 - Node26 path and pinned pnpm10.34.9; NODE_OPTIONS=--no-experimental-webstorage. Direct/session-pooled PostgreSQL required. No reset/seed/force push.
 - Secrets stay in ignored root .env; web .env.local must be independent. Stopped downloads require approved resume/source-change, then fresh observation; no automatic replacement-token adoption.
