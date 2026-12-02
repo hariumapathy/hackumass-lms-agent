@@ -8,7 +8,7 @@
 - Real LOCAL Storage synthetic round trip passed stage/encryption/replay/unchanged evidence/clear-data purge; only its fresh UUID account/objects removed. Real dev/API before/after passed; desktop/375px phone controls/overflow pass. API/worker restarted after fixture suite; no retained data reset or paid/live-platform calls.
 
 ## In progress
-- Planning only, awaiting user approval: docs/post-hackathon/student-experience-plan.md. Three agents reviewed current code and dependencies; coordinator reconciled phased TDD/branches/reviews. No new implementation, tests, migrations, installs or service changes.
+- Planning only, awaiting user approval: docs/post-hackathon/student-experience-plan.md, pushed633f38b in draft PR42. Three agents reviewed current code and dependencies; coordinator reconciled phased TDD/branches/reviews. No new implementation, tests, migrations, installs or service changes.
 
 ## Next
 1. User reviews/approves seven-phase plan/defaults: Google identity → guided setup → hosted GCal subscription → course chats → modern UI → index cutover → remaining sync reliability.
