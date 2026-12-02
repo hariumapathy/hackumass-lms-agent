@@ -1,6 +1,8 @@
 # S48 — Publish only current processing results
 
-**Status:** Implemented and verified on review branch; unmerged. Spec/design review and failing
+**Status:** Done — merged to `main` on 2026-12-02 via [PR34](https://github.com/hariumapathy/hackumass-lms-agent/pull/34). Deployment/remaining gates: [launch readiness](../deployment/launch-readiness.md).
+
+**Implementation checkpoint (historical):** Implemented and verified on review branch; unmerged. Spec/design review and failing
 regressions preceded implementation; current-feature review regressions were incorporated.
 
 ## Spec

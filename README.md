@@ -2,7 +2,7 @@
 
 **One login, every class.** An AI study partner that already knows your Canvas, Gradescope, Piazza, Echo360 lectures and more. Built at HackUMass 2026.
 
-> **Status (2026-11-23): working local hackathon prototype; post-hackathon deployment planning is under review.** Start with the [current plan and audit](docs/post-hackathon/README.md), then [AGENTS.md](AGENTS.md). No production launch is claimed. Feature descriptions below include the original scope; see the current audit for implemented versus proposed capabilities.
+> **Status (2026-12-02): S37–S53 hardening and approved embedding staging are merged into main.** The app remains a local prototype; student launch is not complete. Start with [launch readiness](docs/deployment/launch-readiness.md), the [design packet](docs/post-hackathon/README.md), then [AGENTS.md](AGENTS.md).
 
 ## For builders
 | Start here | |

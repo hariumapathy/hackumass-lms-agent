@@ -1,6 +1,8 @@
 # S44 — Committed course content keeps durable indexing work
 
-**Status:** Implemented on review branch, user-authorized sequential implementation, unmerged. RS04 / narrow P03. Internal additive schema proposal only; public API/SSE/seed unchanged. Gemini retained. User now permits discretionary merges; keep related foundations under review until integrated gates pass. Stop before model-cost/provider work.
+**Status:** Done — merged to `main` on 2026-12-02 via [PR34](https://github.com/hariumapathy/hackumass-lms-agent/pull/34). Deployment/remaining gates: [launch readiness](../deployment/launch-readiness.md).
+
+**Implementation checkpoint (historical):** Implemented on review branch, user-authorized sequential implementation, unmerged. RS04 / narrow P03. Internal additive schema proposal only; public API/SSE/seed unchanged. Gemini retained. User now permits discretionary merges; keep related foundations under review until integrated gates pass. Stop before model-cost/provider work.
 
 ## Spec
 

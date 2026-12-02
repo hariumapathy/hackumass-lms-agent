@@ -16,8 +16,8 @@ and test paths match S53. Keep imports/secrets intact; no reset/seed/deployment.
    by fast-forward. Verify latest CI, full local checks and runtime where available.
 
 Pre-merge make test:887 backend passed/1 optional Storage skip,102 frontend passed; DB healthy,
-no worker active during shared fixtures. Current lint/browser/build evidence will be recorded
-as it finishes. GitHub CI omits DB/browser integration; report those as local evidence only.
+no worker active during shared fixtures. Lint/types,6 browser checks and production build also passed. PR33–PR39 merged in order
+through main daf34db; PR40 carries retained dev/soumith history and current documentation. GitHub CI omits DB/browser integration; report those as local evidence only.
 No real Canvas/Google/paid-model check or production hosting deployment is part of consolidation.
 
 Readiness:10 core launch workstreams plus5 expansion packages, not individual feature counts.

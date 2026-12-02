@@ -1,5 +1,7 @@
 # Implementation plan after design approval
 
+> **Current checkpoint (2026-12-02):** user authorized consolidation; PR33–PR39/S37–S53 are merged into `main`. Earlier planning/review-branch instructions below are historical. Future work still follows per-feature specs/TDD/review. See [current launch readiness](../deployment/launch-readiness.md) for10 core workstreams and5 expansion packages; merge is not deployment.
+
 > **Current authorization (2026-11-24):** user approved sequential implementation on `codex/post-hackathon-implementation`, one S37+ spec/test/design/code/check/commit cycle at a time. Keep Gemini and never merge main until explicitly told done. The original planning-only language below records the review baseline; [overnight checkpoint](../handoff/overnight-2026-11-24.md) records actual completed work.
 
 **Draft, planning only — 2026-11-23.** Read [design-plan.md](design-plan.md) first. No work package below is Ready and no application code is authorized in this phase. P00–P16 IDs are planning work packages, not replacements for existing S specs. Before implementation, map each package to a reviewed S37+ spec or a narrow amendment to an existing spec, using the next available IDs at that time.

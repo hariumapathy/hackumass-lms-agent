@@ -1,6 +1,8 @@
 # S40 — Clear saved data completely and fence old work
 
-**Status:** Implemented on review branch; user-authorized sequential implementation (2026-11-24), unmerged. **Package:** P01c. Supersedes S20's deferred file/job cleanup. Contract proposal: additive internal deletion-state table; existing DELETE /me/data still returns204 only after successful cleanup. Auth account stays; reconnecting later is allowed. Gemini unchanged.
+**Status:** Done — merged to `main` on 2026-12-02 via [PR34](https://github.com/hariumapathy/hackumass-lms-agent/pull/34). Deployment/remaining gates: [launch readiness](../deployment/launch-readiness.md).
+
+**Implementation checkpoint (historical):** Implemented on review branch; user-authorized sequential implementation (2026-11-24), unmerged. **Package:** P01c. Supersedes S20's deferred file/job cleanup. Contract proposal: additive internal deletion-state table; existing DELETE /me/data still returns204 only after successful cleanup. Auth account stays; reconnecting later is allowed. Gemini unchanged.
 
 ## Spec
 

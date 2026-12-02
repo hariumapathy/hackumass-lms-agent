@@ -57,24 +57,24 @@ All specs below start as `Draft`. Review and mark `Ready` during hours 0–2 (St
 
 | ID | Feature | Status |
 |---|---|---|
-| S37 | [Production startup guards](S37-production-startup-guards.md) | Implemented on review branch; unmerged |
-| S38 | [JWT issuer binding](S38-jwt-issuer-binding.md) | Implemented on review branch; unmerged |
-| S39 | [Browser account isolation](S39-browser-account-isolation.md) | Implemented on review branch; unmerged |
-| S40 | [Complete data deletion](S40-complete-data-deletion.md) | Implemented on review branch; unmerged; Storage fault reconciliation remains a launch gate |
-| S41 | [Current retrieval eligibility](S41-current-retrieval-eligibility.md) | Implemented on review branch; unmerged |
-| S42 | [Canvas listing completeness](S42-canvas-listing-completeness.md) | Implemented on review branch; unmerged |
-| S43 | [Source presence restoration](S43-source-presence-restoration.md) | Implemented on review branch; unmerged |
-| S44 | [Durable processing intents](S44-durable-processing-intents.md) | Implemented on review branch; unmerged |
-| S45 | [Processing retries and repair](S45-processing-retries-and-recovery.md) | Implemented on review branch; unmerged; success-publication fencing is next |
-| S46 | [Source execution and connection fences](S46-source-execution-and-connection-fences.md) | Implemented on review branch; unmerged; successful processing publication remains separate |
-| S47 | [Local web configuration safety](S47-local-web-env-safety.md) | Implemented on review branch; unmerged;7 failing-first shell regressions and real relaunch check |
-| S48 | [Processing publication fences](S48-processing-publication-fences.md) | Implemented on review branch; unmerged; download grant fencing is implemented separately in S49 |
-| S49 | [Download grant fencing](S49-download-grants.md) | Implemented/verified on its own feature branch; unmerged;22 new cases and before/after dev-server checks |
-| S50 | [Embedding identity/vector contract](S50-embedding-contract.md) | Verified on its own feature branch; S51 supplies persisted/query identity enforcement; backfill remains separate |
-| S51 | [Persisted/query vector provenance](S51-index-provenance.md) | Verified on its own feature branch;21 new cases; consented backfill/cutover remains separate |
-| S52 | [Bounded backfill preview](S52-backfill-preview.md) | Verified on own branch;27 cases; metadata-only, execution/cutover separate |
+| S37 | [Production startup guards](S37-production-startup-guards.md) | Done — merged [PR34](https://github.com/hariumapathy/hackumass-lms-agent/pull/34); launch gates tracked separately |
+| S38 | [JWT issuer binding](S38-jwt-issuer-binding.md) | Done — merged [PR34](https://github.com/hariumapathy/hackumass-lms-agent/pull/34); launch gates tracked separately |
+| S39 | [Browser account isolation](S39-browser-account-isolation.md) | Done — merged [PR34](https://github.com/hariumapathy/hackumass-lms-agent/pull/34); launch gates tracked separately |
+| S40 | [Complete data deletion](S40-complete-data-deletion.md) | Done — merged [PR34](https://github.com/hariumapathy/hackumass-lms-agent/pull/34); launch gates tracked separately |
+| S41 | [Current retrieval eligibility](S41-current-retrieval-eligibility.md) | Done — merged [PR34](https://github.com/hariumapathy/hackumass-lms-agent/pull/34); launch gates tracked separately |
+| S42 | [Canvas listing completeness](S42-canvas-listing-completeness.md) | Done — merged [PR34](https://github.com/hariumapathy/hackumass-lms-agent/pull/34); launch gates tracked separately |
+| S43 | [Source presence restoration](S43-source-presence-restoration.md) | Done — merged [PR34](https://github.com/hariumapathy/hackumass-lms-agent/pull/34); launch gates tracked separately |
+| S44 | [Durable processing intents](S44-durable-processing-intents.md) | Done — merged [PR34](https://github.com/hariumapathy/hackumass-lms-agent/pull/34); launch gates tracked separately |
+| S45 | [Processing retries and repair](S45-processing-retries-and-recovery.md) | Done — merged [PR34](https://github.com/hariumapathy/hackumass-lms-agent/pull/34); launch gates tracked separately |
+| S46 | [Source execution and connection fences](S46-source-execution-and-connection-fences.md) | Done — merged [PR34](https://github.com/hariumapathy/hackumass-lms-agent/pull/34); launch gates tracked separately |
+| S47 | [Local web configuration safety](S47-local-web-env-safety.md) | Done — merged [PR34](https://github.com/hariumapathy/hackumass-lms-agent/pull/34); launch gates tracked separately |
+| S48 | [Processing publication fences](S48-processing-publication-fences.md) | Done — merged [PR34](https://github.com/hariumapathy/hackumass-lms-agent/pull/34); launch gates tracked separately |
+| S49 | [Download grant fencing](S49-download-grants.md) | Done — merged [PR35](https://github.com/hariumapathy/hackumass-lms-agent/pull/35); launch gates tracked separately |
+| S50 | [Embedding identity/vector contract](S50-embedding-contract.md) | Done — merged [PR36](https://github.com/hariumapathy/hackumass-lms-agent/pull/36); launch gates tracked separately |
+| S51 | [Persisted/query vector provenance](S51-index-provenance.md) | Done — merged [PR37](https://github.com/hariumapathy/hackumass-lms-agent/pull/37); launch gates tracked separately |
+| S52 | [Bounded backfill preview](S52-backfill-preview.md) | Done — merged [PR38](https://github.com/hariumapathy/hackumass-lms-agent/pull/38); launch gates tracked separately |
 
-| S53 | [Approved embedding staging](S53-embedding-staging.md) | Verified on own branch;45 cases plus actual local Storage smoke; encrypted staging only, live cutover separate |
+| S53 | [Approved embedding staging](S53-embedding-staging.md) | Done — merged [PR39](https://github.com/hariumapathy/hackumass-lms-agent/pull/39); launch gates tracked separately |
 
 ## Cross-cutting rules (apply to every spec)
 - [AGENTS.md non-negotiable rules](../../AGENTS.md#non-negotiable-rules)

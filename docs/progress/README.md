@@ -10,9 +10,16 @@ Team-wide status. Each person's detailed status lives in their own file (only th
 
 Roles are defaults; anyone may claim a `Ready` spec in the current stage ([AGENTS.md](../../AGENTS.md#team-branches-ownership)).
 
-## Current phase: post-hackathon planning (2026-11-23)
+## Current phase: post-hackathon implementation (2026-12-02)
 
-The local prototype is on `main` at `be13793`; the user reports judging is finished. Deployment/Google integrations and correctness hardening are being designed on `post-hackathon-plan/changes`, with **no application code changes**. See the [current planning packet](../post-hackathon/README.md). The hackathon checkpoint/merge tables below are historical, incomplete summaries; do not use them to infer current implementation or production readiness.
+User authorized merging the completed planning/hardening stack. PR33–PR39/S37–S53 are now on
+main; source history is preserved with merge commits. Local887 backend/1 optional Storage skip,
+102 frontend/6 browser, lint/types and production build pass. There is no student deployment yet.
+[Launch readiness](../deployment/launch-readiness.md) tracks10 core workstreams and5 expansion
+packages. The hackathon tables below are historical, not current launch certification.
+
+Old remote personal/feature branches are being removed only after ancestry verification; branch
+names in the team table are conventions and can be recreated from updated main when needed.
 
 ## Contracts
 | Contract | Location | Status |
@@ -34,6 +41,7 @@ Feature-by-feature status lives in the spec index: [specs/README.md](../specs/RE
 
 ## Merged to main
 _Newest first. One line per merged PR: what it adds and who._
+- PR33–PR39: planning packet and S37–S53 account/import/index/download reliability, embedding provenance, bounded preview and approved encrypted staging (Neal/Codex, user-authorized consolidation2026-12-02).
 - PR #18: agent on the real DB (`DATA_SOURCE=db`), S20 `/me` DB routes, Canvas connect route (S11-T12), real `/sync` + `/sync/status`, eval 13/14 (merge steward integration of dev/hari, PR #16). (Hari)
 - PR #17: devlog for lane A merges (S11-S14, S16) and merge steward. (Neal)
 - PR #15: S16 cross-platform merge + change detection, S13 local live login, S14 Gradescope connector. (Neal)

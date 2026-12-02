@@ -1,6 +1,8 @@
 # S46 — Serialize imports and fence replaced/disconnected connections
 
-**Status:** Implemented and verified on review branch, unmerged. Completes the source-import portion of RS06. Private credential revision/schema + internal job args only; public API/SSE/seed shapes unchanged.
+**Status:** Done — merged to `main` on 2026-12-02 via [PR34](https://github.com/hariumapathy/hackumass-lms-agent/pull/34). Deployment/remaining gates: [launch readiness](../deployment/launch-readiness.md).
+
+**Implementation checkpoint (historical):** Implemented and verified on review branch, unmerged. Completes the source-import portion of RS06. Private credential revision/schema + internal job args only; public API/SSE/seed shapes unchanged.
 
 ## Spec
 

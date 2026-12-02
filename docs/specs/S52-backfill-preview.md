@@ -1,6 +1,8 @@
 # S52 — Bounded embedding-backfill preview
 
-**Status:** Implemented/verified (unmerged), design reviewed; `codex/s52-backfill-preview` off S51 `10cc9da`.
+**Status:** Done — merged to `main` on 2026-12-02 via [PR38](https://github.com/hariumapathy/hackumass-lms-agent/pull/38). Deployment/remaining gates: [launch readiness](../deployment/launch-readiness.md).
+
+**Implementation checkpoint (historical):** Implemented/verified (unmerged), design reviewed; `codex/s52-backfill-preview` off S51 `10cc9da`.
 
 ## Spec
 

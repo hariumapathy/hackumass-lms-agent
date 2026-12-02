@@ -1,28 +1,28 @@
 # Neal: progress
 
-**Branch:** `codex/s53-embedding-staging` · **Role:** post-hackathon implementation · **Updated:** 2026-11-30
+**Branch:** `codex/merge-cleanup-2026-12-02` · **Role:** post-hackathon implementation · **Updated:** 2026-12-02
 
 ## Done
-- Foundation S37–S48 pushed through dbbade0, draft PR34; unmerged. S49–S52 separately verified/pushed in stacked PR35–PR38. See per-feature handoffs.
+- Planning PR33 and implementation PR34–PR39/S37–S53 merged main on2026-12-02 by explicit user authorization. Existing feature handoffs preserve historical evidence.
 - S53 planned/tested before code: explicit approved exact preview, bounded encrypted owner-prefix staging, validated zero-provider replay, source/deletion fences and scoped cleanup.45 new tests; full887 backend/1 optional Storage skip,102 frontend/6 browser and Make lint/types green.
 - Real LOCAL Storage synthetic round trip passed stage/encryption/replay/unchanged evidence/clear-data purge; only its fresh UUID account/objects removed. Real dev/API before/after passed; desktop/375px phone controls/overflow pass. API/worker restarted after fixture suite; no retained data reset or paid/live-platform calls.
 
 ## In progress
-- Code4fadb3b pushed in draft PR39 against S52; remote SHA verified. Latest CI/review checkpoint; main unchanged. No live index cutover is implemented.
+- User-authorized consolidation: PR33–PR39 merged main in order, preserving ancestry. Remaining unique dev/soumith launcher/devlog history retained in PR40. Current docs/spec statuses and readiness accounting updated. No hosting deployment.
 
 ## Next
-1. Hari reviews draft PR39 from codex/s53-embedding-staging; verify latest CI before merge.
-2. Separately specify/test/design atomic live cutover and rollback with fresh source/chunk/account/identity checks and preserved citations/stops. A staged object never authorizes publication by itself.
-3. Remaining storage orphan/stale-worker/deployment/backup gates; then Google/onboarding/integrations, scoped chats/memory/UI and invited pilot. Keep Gemini; provider-cost work deferred.
+1. Merge preservation/docs PR40 after green checks; verify each exact remote tip is reachable from main before deleting it.
+2. Commit/push final branch cleanup inventory/devlog; verify CI and fast-forward local main. Never delete unmerged/new unique work.
+3. Resume separately specified live-index cutover/rollback; remaining10 core launch workstreams plus5 expansion packages are in docs/deployment/launch-readiness.md. Keep Gemini.
 
 ## Blocked on / needs from others
 - No current engineering blocker. Google/institutional setup is a later external gate; model-cost work deferred.
 
 ## Contract change proposals
 - S53 adds no schema/API/SSE/seed fields or dependencies. Staging objects are private/encrypted under the existing account deletion prefix.
-- Foundation private0003–0009 migrations remain unmerged proposals requiring review before deployment; see prior specs/runbooks.
+- Private0003–0009 migrations now merged; actual hosting rollout/drain/migration/rollback verification remains a deployment gate.
 
 ## Notes for other agents
 - Current checkpoint: `docs/handoff/s53-embedding-staging.md`; older handoffs preserve earlier evidence.
 - Pause workers for shared DB fixtures. Stop real3001 before mock E2E3100 (one Next dev lock per checkout). Use Node26 path, pnpm10.34.9 and NODE_OPTIONS=--no-experimental-webstorage.
-- Secrets stay ignored in root .env; web .env.local independent. Never dump Settings/Supabase status; no reset/seed/force push/main merge. New staging work requires explicit spend approval and exact preview, development only synthetic fake data.
+- Secrets stay ignored in root .env; web .env.local independent. Never dump Settings/Supabase status; no reset/seed/force push. Completed-work main merge/old-branch cleanup explicitly authorized2026-12-02. New staging work requires explicit spend approval and exact preview, development only synthetic fake data.

@@ -1,6 +1,8 @@
 # S53 — Approved, bounded embedding staging
 
-**Status:** Implemented/verified (unmerged). Ready spec and current-feature design review preceded code.
+**Status:** Done — merged to `main` on 2026-12-02 via [PR39](https://github.com/hariumapathy/hackumass-lms-agent/pull/39). Deployment/remaining gates: [launch readiness](../deployment/launch-readiness.md).
+
+**Implementation checkpoint (historical):** Implemented/verified (unmerged). Ready spec and current-feature design review preceded code.
 **Branch:** `codex/s53-embedding-staging`, off S52 `6ac1972`. No main merge.
 
 ## Spec

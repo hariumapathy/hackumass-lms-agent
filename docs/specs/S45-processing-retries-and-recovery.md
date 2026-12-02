@@ -1,6 +1,8 @@
 # S45 — Bounded failed-processing retries and repair
 
-**Status:** Implemented on review branch, user-authorized sequential implementation, unmerged. RS05 / narrow P03; follows S44. Internal additive migration0005 only; public API/SSE/seed unchanged. Gemini stays; model-cost/provider work deferred.
+**Status:** Done — merged to `main` on 2026-12-02 via [PR34](https://github.com/hariumapathy/hackumass-lms-agent/pull/34). Deployment/remaining gates: [launch readiness](../deployment/launch-readiness.md).
+
+**Implementation checkpoint (historical):** Implemented on review branch, user-authorized sequential implementation, unmerged. RS05 / narrow P03; follows S44. Internal additive migration0005 only; public API/SSE/seed unchanged. Gemini stays; model-cost/provider work deferred.
 
 ## Spec
 

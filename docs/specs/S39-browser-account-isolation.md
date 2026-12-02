@@ -1,6 +1,8 @@
 # S39 — Browser identity transitions isolate cached and in-flight work
 
-**Status:** Implemented on review branch, not merged (user-authorized sequential implementation, 2026-11-24). **Package:** P01b; after S37/S38. No server schema/API/SSE changes. Existing S35/S36 interaction behavior retained.
+**Status:** Done — merged to `main` on 2026-12-02 via [PR34](https://github.com/hariumapathy/hackumass-lms-agent/pull/34). Deployment/remaining gates: [launch readiness](../deployment/launch-readiness.md).
+
+**Implementation checkpoint (historical):** Implemented on review branch, not merged (user-authorized sequential implementation, 2026-11-24). **Package:** P01b; after S37/S38. No server schema/API/SSE changes. Existing S35/S36 interaction behavior retained.
 
 ## Problem / behavior
 
