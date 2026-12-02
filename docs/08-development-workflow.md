@@ -58,6 +58,19 @@ Features are grouped into stages. **Don't start a stage's features until the pre
 - **Coverage target:** high on pure logic modules (diff, merge, citations, chunking, ICS); don't chase a global number.
 
 ## Definition of Done (every feature)
+
+**Post-hackathon authorization (2026-11-28):** implement one feature at a time on its own
+`codex/<spec>-<feature>` branch. Start from the last verified dependency; use a stacked PR while
+the foundation branch is unmerged. For each feature: spec/test cases → design/implementation
+plan → red tests → smallest implementation → focused/full/static checks → real local dev-server
+before/after check → commit/push/review. Do not batch-design future features or merge main.
+Update the owning spec/progress/devlog and rollout/handoff evidence at each checkpoint.
+
+Pause real workers before tests sharing the local DB. Next.js allows one dev server per checkout;
+stop the real dev server before the mock browser suite starts its own, then restart and verify it.
+Preserve production demo3000/API8000 where useful; a separate real dev UI may run on3001.
+Synthetic server checks must clean their own accounts and never call live platforms/paid models.
+
 - [ ] Spec status was `Ready` before implementation started
 - [ ] All tests in the spec's test plan exist (IDs in names) and pass
 - [ ] Lint + format + type checks clean (`ruff`, `pyright` or `mypy`; `eslint`, `tsc`)

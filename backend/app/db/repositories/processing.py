@@ -8,6 +8,7 @@ from psycopg.sql import SQL, Identifier
 
 from app.connectors.base import NMaterial, NPost, PlatformError
 from app.core.crypto import decrypt, encrypt
+from app.sync.access import Grant
 from app.sync.diff import record_hash
 
 
@@ -33,16 +34,27 @@ async def capture(
     parent_id: UUID,
     record: NMaterial | NPost,
     outcome: str,
+    *,
+    observation_grant: Grant | None = None,
 ) -> UUID | None:
     try:
         column, table = (
             ("material_id", "materials") if isinstance(record, NMaterial) else ("post_id", "posts")
         )
+        uses_download = (
+            isinstance(record, NMaterial) and record.download is not None and not record.cues
+        )
+        grant = (
+            observation_grant
+            if uses_download and observation_grant and observation_grant.revision
+            else None
+        )
         row = await (
             await conn.execute(
                 f"select "
                 f"id,source_hash,blocked_reason,payload_ciphertext,completed_at,"
-                f"parent_source_revision,last_error_code "
+                f"parent_source_revision,last_error_code,download_connection_id,"
+                f"download_secret_revision "
                 f"from processing_intents where user_id=%s and {column}=%s",
                 (user_id, parent_id),
             )
@@ -55,20 +67,28 @@ async def capture(
         ).fetchone()
         source_hash = record_hash(record)
         if row and row["source_hash"] == source_hash:
+            grant_changed = bool(
+                grant
+                and not row["completed_at"]
+                and (
+                    row["download_connection_id"] != grant.connection_id
+                    or row["download_secret_revision"] != grant.revision
+                )
+            )
             needs_source = (
                 isinstance(record, NMaterial)
                 and row["payload_ciphertext"] is None
                 and row["completed_at"] is None
             )
-            fresh_access = False
+            fresh_access = grant_changed
             if (
                 row["blocked_reason"] == "source_auth"
                 and isinstance(record, NMaterial)
                 and row["payload_ciphertext"]
             ):
-                fresh_access = decrypt(bytes(row["payload_ciphertext"])) != record.model_dump_json(
-                    include={"download", "text", "cues"}
-                )
+                fresh_access = fresh_access or decrypt(
+                    bytes(row["payload_ciphertext"])
+                ) != record.model_dump_json(include={"download", "text", "cues"})
             # Refilling a retired payload is not permission to reopen a stopped processor.
             if row["blocked_reason"] in {"configuration", "permanent"} or (
                 row["blocked_reason"] == "exhausted"
@@ -115,18 +135,30 @@ async def capture(
         result = await (
             await conn.execute(
                 f"insert into processing_intents(user_id,{column},source_hash,"
-                f"payload_ciphertext,parent_source_revision) "
-                f"select user_id,id,%s,%s,source_revision from {table} where user_id=%s and id=%s "
+                f"payload_ciphertext,parent_source_revision,download_connection_id,"
+                f"download_secret_revision) "
+                f"select user_id,id,%s,%s,source_revision,%s,%s from {table} "
+                f"where user_id=%s and id=%s "
                 f"and content_hash=%s "
                 f"on conflict({column}) do update set source_hash=excluded.source_hash, "
                 "payload_ciphertext=excluded.payload_ciphertext,revision=gen_random_uuid(), "
                 "parent_source_revision=excluded.parent_source_revision, "
+                "download_connection_id=excluded.download_connection_id, "
+                "download_secret_revision=excluded.download_secret_revision, "
                 "dispatch_token=null,dispatch_started_at=null, "
                 "dispatched_at=null,completed_at=null, "
                 "attempts=0,next_attempt_at=now(),last_started_at=null,"
                 "blocked_reason=null,last_error_code=null, "
                 "updated_at=now() where processing_intents.user_id=excluded.user_id returning id",
-                (source_hash, payload, user_id, parent_id, source_hash),
+                (
+                    source_hash,
+                    payload,
+                    grant.connection_id if grant else None,
+                    grant.revision if grant else None,
+                    user_id,
+                    parent_id,
+                    source_hash,
+                ),
             )
         ).fetchone()
         if not result:
@@ -141,6 +173,7 @@ async def get(conn: AsyncConnection[Any], user_id: UUID, intent_id: UUID) -> dic
         await conn.execute(
             f"select i.*,coalesce(m.status,p.status)::text as parent_status, "
             f"coalesce(m.content_hash,p.content_hash) as parent_hash, "
+            f"coalesce(m.platform,p.platform)::text as parent_platform, "
             f"coalesce(m.source_revision,p.source_revision) as current_source_revision {_JOIN} "
             "where i.user_id=%s and i.id=%s",
             (user_id, intent_id),

@@ -510,7 +510,9 @@ async def _run_sync(
                     await require_current(conn, user_id, platform, grant, locked=True)
                     outcome, row_id = await getattr(store, rec.record)(rec)
                     if isinstance(rec, (NMaterial, NPost)):
-                        await processing_repo.capture(conn, user_id, row_id, rec, outcome)
+                        await processing_repo.capture(
+                            conn, user_id, row_id, rec, outcome, observation_grant=grant
+                        )
             except (AuthExpired, PlatformError, SourceSuperseded):
                 raise
             except Exception as exc:  # S10: skip one malformed record, never a grant rejection

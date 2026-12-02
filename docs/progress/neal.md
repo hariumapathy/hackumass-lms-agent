@@ -1,30 +1,29 @@
 # Neal: progress
 
-**Branch:** `codex/post-hackathon-implementation` · **Role:** post-hackathon implementation coordinator · **Updated:** 2026-11-27
+**Branch:** `codex/s49-download-grants` · **Role:** post-hackathon implementation · **Updated:** 2026-11-28
 
 ## Done
-- Planning/audit packet and user-authorized overnight workflow; Gemini retained.
-- S37 production startup guards `87617f2`; S38 JWT issuer checks `9c74f17`; S39 account/cache/request isolation `a12f52c`, all pushed.
-- S40 resumable data/file/job cleanup and old-work barriers committed/pushed `6b970ee`. Backend588 + separately optional local Storage round-trip; frontend102,6 browser E2E, build/static checks green.
+- Foundation S37–S48 pushed through `dbbade0` on `codex/post-hackathon-implementation`, draft PR34; unmerged.
+- S49 pushed `edb987e`, [stacked PR35](https://github.com/hariumapathy/hackumass-lms-agent/pull/35), verified on its own feature branch: captured download grants, current credential comparison, per-hop checks, origin-limited bearer, guarded publication and no unbound fallback.22 new cases; full770 backend/1 optional Storage skip,102 frontend/6 browser, static checks green.
+- Before/after local app checks: production3000/API8000, actual dev3001 desktop/phone, synthetic authenticated API ownership check; account cleaned.0008 additive locally, no imported data reset. Worker paused through fixtures and restarted afterward.
 
 ## In progress
-- Review branch unmerged. S46 pushed3019d40/S47 pushed50b1998. S48 processing publication now verified:35 new cases, latest748 backend/1 optional skip,102 frontend; static checks green. Private revisions excluded from public OpenAPI. Additive0007 applied without resetting imports; API/worker reloaded after fixtures.
+- S49 implementation complete and pushed for review; no uncommitted code. Main remains unchanged.
 
 ## Next
-1. Push S48/update draft PR34 for friend review; main remains untouched.
-2. S49 external-download credential/connection fencing; cached organizing remains allowed. Then remaining embedding/setup/integration/UI gates. Keep Gemini; defer provider/cost work.
-3. Maintain running demo, exact evidence and one-feature commits/handoff.
+1. Review PR35 while preserving the foundation dependency; real dev server available on3001.
+2. Next feature/stage: embedding provenance (RS07), then remaining storage/recovery/deployment gates. Follow one feature branch and sequential spec/cases/design/plan/red/code/check cycle; keep Gemini.
+3. Later: Google/onboarding/integrations, course chats/projects/memory, modern responsive UI and invited pilot. No claim these are implemented.
 
 ## Blocked on / needs from others
-- No blocker for independent fixes. External Google/provider/institutional approvals remain later gates; keep Gemini. Storage fault orphan reconciliation/backup restore remains a deployment gate.
+- No current engineering blocker. Google/institutional setup remains a later external gate; provider cost work deferred.
 
 ## Contract change proposals
-- S48 additive0007 private parent/source-intent revisions and triggers; old unproven pending payloads require recovery. Internal model fields excluded from serialization; no public API/SSE/seed changes. Review before merge.
-- S46 private connection_secrets revision/rotation/invalidation0006 and bound internal job args; no public API/SSE/seed fields changed. Review branch only.
-- S40 additive internal account_data_state migration0003 is built/tested on review branch; review before merge. Public API/SSE/seed fields unchanged.
+- S49 internal0008 paired nullable connection/secret revision IDs on private processing intents; legacy download references require fresh observation. No public API/SSE/seed fields changed.
+- Foundation0003–0007 schema changes still require review before merge; see per-feature specs/runbooks.
 
 ## Notes for other agents
-- Latest [checkpoint](../handoff/overnight-2026-11-24.md) supersedes older planning-only handoff. User now permits discretionary merges; hold related foundations until integrated gates pass. Defer model-cost/provider work; keep Gemini.
-- Existing imports preserved; only additive migration applied, no reset/seed. Session advisory locks need direct/session pooling. Scoped API/login sessions admit8 against pool10; DB tool leases serialize.
-- Use installed Node26 and NODE_OPTIONS=--no-experimental-webstorage, pinned pnpm, uv. Keep ignored secrets/private content out of logs/git.
-- Web localhost:3000 and API127.0.0.1:8000 HTTP smoke pass; supplied Gemini credential configured in ignored .env and real synthetic app G01 passed. Worker paused through final748-pass suite, then restarted; no fresh live-platform/provider check.
+- See `docs/handoff/s49-download-grants.md`; earlier checkpoint covers foundation history.
+- Pause workers for shared DB fixtures. One Next dev server per checkout: stop real3001 while mock E2E starts3100, then restart it.
+- Node26 path and pinned pnpm10.34.9; NODE_OPTIONS=--no-experimental-webstorage. Direct/session-pooled PostgreSQL required. No reset/seed/force push.
+- Secrets stay in ignored root .env; web .env.local must be independent. Stopped downloads require approved resume/source-change, then fresh observation; no automatic replacement-token adoption.
