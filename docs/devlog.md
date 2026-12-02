@@ -23,6 +23,12 @@ Keep entries short and factual. Link specs (`S11`), commits (short hash) and PRs
 
 
 
+## 2026-12-02 · Neal's laptop · Codex · student-experience priority plan
+**Request/status:** user asks to see and approve a proper implementation plan before coding. New docs-only branch codex/student-experience-plan off current main f1b6bd6. No application/tests/migrations/services/credentials/dependencies changed and no implementation/hosting/model calls authorized in this phase.
+**Done:** three read-only planning agents inspected real auth/setup/calendar/chat/UI/index/sync seams; coordinator checked code and current official Google/Supabase/UMass references, then wrote post-hackathon/student-experience-plan.md. Seven phases preserve requested order, per-feature spec/TDD, separate branches/worktrees, independent review and green root-managed merges after approval. Minimal setup-state dependency moved to phase1; necessary selected-source/new-class correctness stays in phase2 rather than deferred sync work. Clarified bearer-feed/privacy/click-success, source-link canonical authority and archived-history/new-answer context boundaries after peer review.
+**Verification:** docs diff/relative links checked; no new runtime tests or server restarts for this planning-only change. Last main acceptance remains887 backend/1 optional Storage skip,102 frontend/6 browser/build/static checks. Existing merged S37–S53 are unchanged. New feature IDs/Ready specs are assigned only after approval.
+**Next:** commit/push plan for review; await user approval of seven phases/defaults/agent workflow, then prepare the first narrow Google identity spec/red tests. Keep Gemini. Hosted subscriptions require HTTPS and separate setup access; app sign-in does not connect LMS/personal calendars. Full student launch still has separate budget/operations/pilot gates.
+
 ## 2026-12-02 · Neal's laptop · Codex · consolidation and branch cleanup
 **Authorization:** user now explicitly requests merging everything to main, cleaning old GitHub branches, and logging/committing as work proceeds. This supersedes earlier no-main-merge instructions for this consolidation.
 **Audit/checkpoint:** fetched all remote heads; PR33–PR39 open/mergeable, previous backend/web CI green. All historical heads except dev/soumith are already ancestors of main or the verified S53 stack. Preserved its remaining launcher/devlog commits with a non-fast-forward merge on codex/merge-cleanup-2026-12-02; no app/test changes or conflicts. Source history will be reachable from main before deletion.
