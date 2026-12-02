@@ -18,7 +18,7 @@ main; source history is preserved with merge commits. Local887 backend/1 optiona
 [Launch readiness](../deployment/launch-readiness.md) tracks10 core workstreams and5 expansion
 packages. The hackathon tables below are historical, not current launch certification.
 
-Old remote personal/feature branches are being removed only after ancestry verification; branch
+All29 old remote personal/feature branches were removed after exact-tip ancestry verification; branch
 names in the team table are conventions and can be recreated from updated main when needed.
 
 ## Contracts
@@ -41,7 +41,7 @@ Feature-by-feature status lives in the spec index: [specs/README.md](../specs/RE
 
 ## Merged to main
 _Newest first. One line per merged PR: what it adds and who._
-- PR33–PR39: planning packet and S37–S53 account/import/index/download reliability, embedding provenance, bounded preview and approved encrypted staging (Neal/Codex, user-authorized consolidation2026-12-02).
+- PR33–PR40: planning packet and S37–S53 account/import/index/download reliability, embedding provenance, bounded preview and approved encrypted staging (Neal/Codex, user-authorized consolidation2026-12-02).
 - PR #18: agent on the real DB (`DATA_SOURCE=db`), S20 `/me` DB routes, Canvas connect route (S11-T12), real `/sync` + `/sync/status`, eval 13/14 (merge steward integration of dev/hari, PR #16). (Hari)
 - PR #17: devlog for lane A merges (S11-S14, S16) and merge steward. (Neal)
 - PR #15: S16 cross-platform merge + change detection, S13 local live login, S14 Gradescope connector. (Neal)

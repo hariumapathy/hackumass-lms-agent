@@ -48,7 +48,8 @@ encrypted staging. S53 does not publish rebuilt embeddings to live search.
 
 Latest pre-merge acceptance:887 backend tests passed/1 optional local Storage skip,102 frontend,
 6 mock browser and lint/types; actual local Storage synthetic stage/replay/clear-data passed on
-2026-11-30. The merge session repeats baseline/regression checks and records exact current results
+2026-11-30. The2026-12-02 merge session repeated887 backend/1 optional skip,102 frontend,6 browser, lint/types
+and production build, and records exact current results
 in [devlog](../devlog.md) and [merge handoff](../handoff/merge-cleanup-2026-12-02.md). No new real
 Canvas/Google/paid-provider verification or hosting deployment is implied by this merge.
 
