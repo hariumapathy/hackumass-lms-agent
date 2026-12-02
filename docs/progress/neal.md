@@ -8,12 +8,12 @@
 - Real LOCAL Storage synthetic round trip passed stage/encryption/replay/unchanged evidence/clear-data purge; only its fresh UUID account/objects removed. Real dev/API before/after passed; desktop/375px phone controls/overflow pass. API/worker restarted after fixture suite; no retained data reset or paid/live-platform calls.
 
 ## In progress
-- User-authorized consolidation: PR33–PR39 merged main in order, preserving ancestry. Remaining unique dev/soumith launcher/devlog history retained in PR40. Current docs/spec statuses and readiness accounting updated. No hosting deployment.
+- Completed consolidation/cleanup: PR33–PR40 merged main, all29 old GitHub heads deleted only after fresh exact-tip ancestry checks; all history retained. Final docs PR will delete the temporary cleanup branch, then local main fast-forward/remote CI verification.
 
 ## Next
-1. Merge preservation/docs PR40 after green checks; verify each exact remote tip is reachable from main before deleting it.
-2. Commit/push final branch cleanup inventory/devlog; verify CI and fast-forward local main. Never delete unmerged/new unique work.
-3. Resume separately specified live-index cutover/rollback; remaining10 core launch workstreams plus5 expansion packages are in docs/deployment/launch-readiness.md. Keep Gemini.
+1. Verify final docs PR/main CI and GitHub inventory contains only main; local main clean/up to date.
+2. Resume separately specified live-index cutover/rollback.10 core launch workstreams plus5 expansion packages remain (docs/deployment/launch-readiness.md); merge is not student launch.
+3. Keep Gemini; future features follow separate Ready specs/TDD/branches/review. Historical personal branch names can be recreated from updated main as needed.
 
 ## Blocked on / needs from others
 - No current engineering blocker. Google/institutional setup is a later external gate; model-cost work deferred.
