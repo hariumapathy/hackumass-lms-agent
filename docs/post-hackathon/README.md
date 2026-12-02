@@ -1,5 +1,7 @@
 # Post-hackathon planning packet
 
+> **Current checkpoint (2026-12-02):** user authorized consolidation; PR33–PR39/S37–S53 are merged into `main`. Earlier planning/review-branch instructions below are historical. Future work still follows per-feature specs/TDD/review. See [current launch readiness](../deployment/launch-readiness.md) for10 core workstreams and5 expansion packages; merge is not deployment.
+
 > **Implementation authorized 2026-11-24:** active work is now on `codex/post-hackathon-implementation`; see the [overnight checkpoint](../handoff/overnight-2026-11-24.md). The packet below preserves the original design; individual Ready specs now govern each implemented fix. Never merge main until user explicitly says done.
 
 **2026-11-23 · Draft for review · Branch `post-hackathon-plan/changes` · Baseline `be13793`**

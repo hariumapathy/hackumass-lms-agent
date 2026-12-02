@@ -1,6 +1,8 @@
 # S37 — Fail-closed production startup
 
-**Status:** Implemented on review branch (not merged); Ready authorization (Neal; user explicitly authorized sequential implementation 2026-11-24). **Package:** P01a, startup subfeature only. **Owner:** shared backend/configuration. **No DB/API/SSE/seed contract change.** Gemini remains the application provider. Work stays on `codex/post-hackathon-implementation`, unmerged until user says done.
+**Status:** Done — merged to `main` on 2026-12-02 via [PR34](https://github.com/hariumapathy/hackumass-lms-agent/pull/34). Deployment/remaining gates: [launch readiness](../deployment/launch-readiness.md).
+
+**Implementation checkpoint (historical):** Implemented on review branch (not merged); Ready authorization (Neal; user explicitly authorized sequential implementation 2026-11-24). **Package:** P01a, startup subfeature only. **Owner:** shared backend/configuration. **No DB/API/SSE/seed contract change.** Gemini remains the application provider. Work stays on `codex/post-hackathon-implementation`, unmerged until user says done.
 
 ## Problem and behavior
 

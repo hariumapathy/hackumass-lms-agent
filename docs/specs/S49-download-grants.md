@@ -1,6 +1,8 @@
 # S49 — Bind external downloads to observed connection grants
 
-**Status:** Implemented and verified on `codex/s49-download-grants`, based on `dbbade0`; unmerged. Spec/design and red tests preceded implementation.
+**Status:** Done — merged to `main` on 2026-12-02 via [PR35](https://github.com/hariumapathy/hackumass-lms-agent/pull/35). Deployment/remaining gates: [launch readiness](../deployment/launch-readiness.md).
+
+**Implementation checkpoint (historical):** Implemented and verified on `codex/s49-download-grants`, based on `dbbade0`; unmerged. Spec/design and red tests preceded implementation.
 
 ## Spec and test cases
 

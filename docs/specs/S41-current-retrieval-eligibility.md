@@ -1,6 +1,8 @@
 # S41 — Current retrieval excludes removed sources
 
-**Status:** Implemented on review branch, user-authorized sequential implementation, unmerged. Narrow RS01/P04 correction, independent of future indexing-generation work; source-listing/restoration corrections follow separately. No database/API/SSE/seed contract changes. Gemini retained.
+**Status:** Done — merged to `main` on 2026-12-02 via [PR34](https://github.com/hariumapathy/hackumass-lms-agent/pull/34). Deployment/remaining gates: [launch readiness](../deployment/launch-readiness.md).
+
+**Implementation checkpoint (historical):** Implemented on review branch, user-authorized sequential implementation, unmerged. Narrow RS01/P04 correction, independent of future indexing-generation work; source-listing/restoration corrections follow separately. No database/API/SSE/seed contract changes. Gemini retained.
 
 ## Spec
 

@@ -1,6 +1,8 @@
 # S42 — Incomplete Canvas listings never imply removal
 
-**Status:** Implemented on review branch, user-authorized sequential implementation, unmerged. RS02 / narrow P02. No database/public API/SSE/seed changes.
+**Status:** Done — merged to `main` on 2026-12-02 via [PR34](https://github.com/hariumapathy/hackumass-lms-agent/pull/34). Deployment/remaining gates: [launch readiness](../deployment/launch-readiness.md).
+
+**Implementation checkpoint (historical):** Implemented on review branch, user-authorized sequential implementation, unmerged. RS02 / narrow P02. No database/public API/SSE/seed changes.
 
 ## Spec
 

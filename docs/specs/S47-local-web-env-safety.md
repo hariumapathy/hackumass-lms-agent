@@ -1,6 +1,8 @@
 # S47 — Preserve backend configuration when launching the local web app
 
-**Status:** Implemented and verified on review branch; unmerged. Narrow follow-up discovered during
+**Status:** Done — merged to `main` on 2026-12-02 via [PR34](https://github.com/hariumapathy/hackumass-lms-agent/pull/34). Deployment/remaining gates: [launch readiness](../deployment/launch-readiness.md).
+
+**Implementation checkpoint (historical):** Implemented and verified on review branch; unmerged. Narrow follow-up discovered during
 S46 restart; spec and failing tests preceded the fix, with independent current-feature review.
 
 ## Spec and design

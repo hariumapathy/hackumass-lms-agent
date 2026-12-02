@@ -1,6 +1,8 @@
 # S50 — Explicit embedding identity and valid vector contract
 
-**Status:** Implemented/verified on `codex/s50-embedding-contract`, based on verified S49; unmerged.
+**Status:** Done — merged to `main` on 2026-12-02 via [PR36](https://github.com/hariumapathy/hackumass-lms-agent/pull/36). Deployment/remaining gates: [launch readiness](../deployment/launch-readiness.md).
+
+**Implementation checkpoint (historical):** Implemented/verified on `codex/s50-embedding-contract`, based on verified S49; unmerged.
 First narrow RS07 feature; persisted index identity/filtering/backfill is the next feature.
 
 ## Spec

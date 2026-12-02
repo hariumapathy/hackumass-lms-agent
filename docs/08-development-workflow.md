@@ -63,7 +63,8 @@ Features are grouped into stages. **Don't start a stage's features until the pre
 `codex/<spec>-<feature>` branch. Start from the last verified dependency; use a stacked PR while
 the foundation branch is unmerged. For each feature: spec/test cases → design/implementation
 plan → red tests → smallest implementation → focused/full/static checks → real local dev-server
-before/after check → commit/push/review. Do not batch-design future features or merge main.
+before/after check → commit/push/review. Do not batch-design future features. Merge only when authorized; the user explicitly authorized
+consolidation of completed work on2026-12-02. Future features remain separately reviewed.
 Update the owning spec/progress/devlog and rollout/handoff evidence at each checkpoint.
 
 Pause real workers before tests sharing the local DB. Next.js allows one dev server per checkout;

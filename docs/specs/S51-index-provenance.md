@@ -1,6 +1,8 @@
 # S51 — Persist vector identity and require matching query space
 
-**Status:** Implemented/verified on `codex/s51-index-provenance`, based on S50 `1659ac5`
+**Status:** Done — merged to `main` on 2026-12-02 via [PR37](https://github.com/hariumapathy/hackumass-lms-agent/pull/37). Deployment/remaining gates: [launch readiness](../deployment/launch-readiness.md).
+
+**Implementation checkpoint (historical):** Implemented/verified on `codex/s51-index-provenance`, based on S50 `1659ac5`
 (PR36 backend/web CI passed). Design discovery reviewed before implementation.
 
 ## Spec
