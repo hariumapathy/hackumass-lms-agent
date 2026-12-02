@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-02",
+  "policy": "Delete only after exact current remote tip is verified as ancestor of merged main; preserve all commits.",
+  "branches": [
+    {
+      "branch": "origin",
+      "tip_at_audit": "be1379301b3a9e168281f23295f07404c4be64dd",
+      "state": "pending-main-ancestry-verification"
+    },
+    {
+      "branch": "codex/calendar-piazza-ui",
+      "tip_at_audit": "22bf8aa36625feae56db8d5223ad9ef7b21acc63",
+      "state": "pending-main-ancestry-verification"
+    },
+    {
+      "branch": "codex/post-hackathon-implementation",
+      "tip_at_audit": "dbbade06b9c326c4411ee9bedd6d7ba2072655d0",
+      "state": "pending-main-ancestry-verification"
+    },
+    {
+      "branch": "codex/s49-download-grants",
+      "tip_at_audit": "14ac15bf912f4cf0bb17715ebfa9c2a7af09b4ec",
+      "state": "pending-main-ancestry-verification"
+    },
+    {
+      "branch": "codex/s50-embedding-contract",
+      "tip_at_audit": "1659ac5ebeefd735f623a8c6007ae7cc076d9fdb",
+      "state": "pending-main-ancestry-verification"
+    },
+    {
+      "branch": "codex/s51-index-provenance",
+      "tip_at_audit": "10cc9da68e299a0ce5883140f3b7ce9d4b28417b",
+      "state": "pending-main-ancestry-verification"
+    },
+    {
+      "branch": "codex/s52-backfill-preview",
+      "tip_at_audit": "6ac1972749f28065d6da1c86ca798110e349adf6",
+      "state": "pending-main-ancestry-verification"
+    },
+    {
+      "branch": "codex/s53-embedding-staging",
+      "tip_at_audit": "631f4716a86b0e9f546104f77edfa9415a5f0baf",
+      "state": "pending-main-ancestry-verification"
+    },
+    {
+      "branch": "dev/hari",
+      "tip_at_audit": "54200b5bc322102a849309a33652db6296ef0785",
+      "state": "pending-main-ancestry-verification"
+    },
+    {
+      "branch": "dev/neal",
+      "tip_at_audit": "6a2ad3d6d7bd0d5129e05aab64e83de0ebb233c6",
+      "state": "pending-main-ancestry-verification"
+    },
+    {
+      "branch": "dev/soumith",
+      "tip_at_audit": "551585858a835e7549126cf61c43b2984b860525",
+      "state": "pending-main-ancestry-verification"
+    },
+    {
+      "branch": "friend/submissions-pdf-web",
+      "tip_at_audit": "0eb74dda0f393af1e5466c898cca744aacf0629d",
+      "state": "pending-main-ancestry-verification"
+    },
+    {
+      "branch": "hari/gradescope-live",
+      "tip_at_audit": "89af4011f3aad64470ed8633702c57f2aaf03cc1",
+      "state": "pending-main-ancestry-verification"
+    },
+    {
+      "branch": "hari/real-data-demo",
+      "tip_at_audit": "303784d0d927561e07c4a86a117bb92f8129f450",
+      "state": "pending-main-ancestry-verification"
+    },
+    {
+      "branch": "hari/s21-tools",
+      "tip_at_audit": "e537d8dbcc60d610f862aed3a1632e7437cb7943",
+      "state": "pending-main-ancestry-verification"
+    },
+    {
+      "branch": "hari/sessions",
+      "tip_at_audit": "f414ed1e4d2a209d1dc2f77988583791ba255b9b",
+      "state": "pending-main-ancestry-verification"
+    },
+    {
+      "branch": "hari/sw-fix-and-prompts",
+      "tip_at_audit": "696ac9ccb1321c0dbe068cd0b0d0f9c770fdeeec",
+      "state": "pending-main-ancestry-verification"
+    },
+    {
+      "branch": "hari/test-calendar-piazza",
+      "tip_at_audit": "05788a588257fdeb004347a713948ea3d87a6507",
+      "state": "pending-main-ancestry-verification"
+    },
+    {
+      "branch": "hari/umass-ui",
+      "tip_at_audit": "4b4ebe824e17d50a8bf8253c432f069221460519",
+      "state": "pending-main-ancestry-verification"
+    },
+    {
+      "branch": "merge/hari",
+      "tip_at_audit": "6d03962687f41296e9b68fed3dfb9821873d4699",
+      "state": "pending-main-ancestry-verification"
+    },
+    {
+      "branch": "merge/soumith",
+      "tip_at_audit": "bf2362c302a2395ae79351fe970a8560dcccdc3c",
+      "state": "pending-main-ancestry-verification"
+    },
+    {
+      "branch": "neal/s11-canvas",
+      "tip_at_audit": "863aa15177cf30d4ab4b2206c2395726d404d378",
+      "state": "pending-main-ancestry-verification"
+    },
+    {
+      "branch": "neal/s12-processing",
+      "tip_at_audit": "5fc8ae0efbcde29bd3c9dde55878906c623f6870",
+      "state": "pending-main-ancestry-verification"
+    },
+    {
+      "branch": "neal/s13-s14-gradescope",
+      "tip_at_audit": "c7a033e9fc8205f2295837c3eb23ce16f6ec4c01",
+      "state": "pending-main-ancestry-verification"
+    },
+    {
+      "branch": "neal/s16-merge",
+      "tip_at_audit": "5ffb0aff68391465d6f1bb72c5c4374892245d9c",
+      "state": "pending-main-ancestry-verification"
+    },
+    {
+      "branch": "neal/s17-piazza",
+      "tip_at_audit": "74adef6d11950d51de6fa494cec0e1138c354f71",
+      "state": "pending-main-ancestry-verification"
+    },
+    {
+      "branch": "post-hackathon-plan/changes",
+      "tip_at_audit": "88baeda2e78dcb2c4f633dea1c3868bf2a076eba",
+      "state": "pending-main-ancestry-verification"
+    },
+    {
+      "branch": "soumith/claude",
+      "tip_at_audit": "e4342ef759059a5e0e936fd92b80cd5dc320bbda",
+      "state": "pending-main-ancestry-verification"
+    },
+    {
+      "branch": "soumith/codex",
+      "tip_at_audit": "13538122b5a72a3d6ab30b55410ea0db3c3095f7",
+      "state": "pending-main-ancestry-verification"
+    },
+    {
+      "branch": "soumith/cursor",
+      "tip_at_audit": "cd28ebbd91d85ba5fdde937759133a932fa871c6",
+      "state": "pending-main-ancestry-verification"
+    }
+  ]
+}
