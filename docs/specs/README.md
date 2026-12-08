@@ -76,10 +76,12 @@ All specs below start as `Draft`. Review and mark `Ready` during hours 0–2 (St
 
 | S53 | [Approved embedding staging](S53-embedding-staging.md) | Done — merged [PR39](https://github.com/hariumapathy/hackumass-lms-agent/pull/39); launch gates tracked separately |
 
-| S54 | [Invited workspace access](S54-workspace-access.md) | Implemented/verified;29 new cases,916 backend green, root HTTP grant/revoke/feed proof; pending root PR merge |
+| S54 | [Invited workspace access](S54-workspace-access.md) | Implemented/verified;29 new cases,916 backend green, root HTTP grant/revoke/feed proof; merged PR43/main fa56d3e |
 
 ## Cross-cutting rules (apply to every spec)
 - [AGENTS.md non-negotiable rules](../../AGENTS.md#non-negotiable-rules)
 - Every table has `user_id` + Row Level Security; every query and tool is scoped to the authenticated user.
 - All times stored as UTC `timestamptz`; converted to the student's timezone (`profiles.timezone`) only for display and in the agent's context block.
 - IDs: `uuid` everywhere except `chunks.id` (`bigint`, short so the LLM can cite `[cite:chunk_123]` reliably).
+
+| S55 | [Persistent setup completion](S55-setup-completion.md) | Ready — narrow server completion/version foundation; coordinator + identity/data peer contract review |

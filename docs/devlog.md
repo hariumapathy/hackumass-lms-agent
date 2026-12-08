@@ -23,6 +23,10 @@ Keep entries short and factual. Link specs (`S11`), commits (short hash) and PRs
 
 
 
+## 2026-12-08 · Neal · S54 merge / S55 Ready
+**Done:** root independently reviewed S54 exact6edf5b6; PR43 backend/web CI passed, merged main fa56d3e. Actual HTTP grant/revoke/feed passed; root dev3001 desktop/375px sign-in controls/overflow healthy.916 backend/1 optional Storage skip; frontend102/6E2E/static/build.
+**Next:** reviewed S55 server-only versioned completion contract and one-time legacy preservation; account-generation-bound completion protects clear-data replay. Tests then implementation on own branch/worktree; no Google provider/live claim.
+
 ## 2026-12-08 · Neal's laptop · Codex · S54 invited workspace access
 **Done:** reviewed Ready spec559530b and private0010 contract before tests/code in isolated codex/s54-workspace-access worktree. Exact-UUID grants, production invited policy, workspace→account shared gates, private nonblocking drained admin CLI, generic denied-feed404 and grant-independent privacy cleanup. Denied jobs fail before credentials/claim/classifiers; recovery loops continue eligible owners. No public API/SSE/model/dependency changes.
 **Evidence:**16 initial red tests,3 admission/lookup regressions,2 close-failure regressions and1 ordinary lock-failure regression before fixes;29 new cases total. Final916 backend pass/1 optional Storage skip, Ruff/format/pyright/diff and exact OpenAPI parity green. Independent root/peer review found no remaining concrete blocker. Root unchanged frontend102 unit/6 browser/static/build green; actual HTTP8001 synthetic401/403/no-profile→grant/me/feed200→revoke403/feed404 passed; temporary Auth UUID/server removed. Harness profile-column typo corrected, no app fault. Root owns dev/API before/after and final merge checks.

@@ -1,7 +1,6 @@
 # S54 — Invited workspace access
 
-**Status:** Implemented and verified — independent contract/diff reviews and root synthetic HTTP
-acceptance passed; pending root-managed PR merge. User resumed the accepted priority plan2026-12-08.
+**Status:** Done — merged PR43 at main fa56d3e; independent review, root HTTP and both CI checks passed.
 **Owner:** backend/data; one author worktree. Phase1 identity foundation; setup state is S55.
 
 ## Spec / student behavior

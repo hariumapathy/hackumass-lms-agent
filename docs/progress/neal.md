@@ -1,6 +1,6 @@
 # Neal: progress
 
-**Branch:** `codex/s54-workspace-access` · **Role:** backend/data author, root coordinator review · **Updated:** 2026-12-08
+**Branch:** `codex/s55-setup-completion` · **Role:** backend/data author, root coordinator review · **Updated:** 2026-12-08
 
 ## Done
 - S54 reviewed spec/tests-first:29 new cases, full916 backend/1 optional Storage skip, Ruff/format/pyright and exact OpenAPI parity green. Private0010 applied/registered without reset/backfill/admission; guarded exact-UUID workspace access, drained operator changes, safe failures, feed privacy and independent saved-data clear. Root actual synthetic HTTP grant/revoke/feed proof passed; unchanged frontend102/6 browser/build/static green.
@@ -28,3 +28,7 @@
 - Current checkpoint: `docs/handoff/s54-workspace-access.md`; S53/older handoffs preserve historical evidence. Drain every old/open API/worker before enabling invited; busy admin changes nothing, privacy cleanup remains available.
 - Pause workers for shared DB fixtures. Stop real3001 before mock E2E3100 (one Next dev lock per checkout). Use Node26 path, pnpm10.34.9 and NODE_OPTIONS=--no-experimental-webstorage.
 - Secrets stay ignored in root .env; web .env.local independent. Never dump Settings/Supabase status; no reset/seed/force push. Completed-work main merge/old-branch cleanup explicitly authorized2026-12-02. New staging work requires explicit spend approval and exact preview, development only synthetic fake data.
+
+## Current checkpoint2026-12-08
+- S54 merged PR43/main fa56d3e; both PR CI green,916 backend/1 skip, root HTTP and frontend evidence complete. Main CI checked separately.
+- S55 Ready after coordinator + independent identity/data contract review; server-only completion/version foundation, no speculative course-selection/UI implementation. New branch/worktree; tests first next.
