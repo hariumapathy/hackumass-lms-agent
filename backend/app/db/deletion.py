@@ -6,7 +6,7 @@ Callers must hold the shared barrier through *all* owned writes/side effects, in
 
 import logging
 from collections.abc import AsyncIterator
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, suppress
 from typing import Any
 from uuid import UUID
 
@@ -41,16 +41,35 @@ async def generation(conn: AsyncConnection[Any], user_id: UUID) -> int:
 
 @asynccontextmanager
 async def user_work(conn: AsyncConnection[Any], user_id: UUID) -> AsyncIterator[int]:
+    # Lazy import avoids deletion -> processing -> repository import cycles.
+    from app.db.workspace_access import workspace_work
+
+    async with workspace_work(conn, user_id):
+        async with _account_work(conn, user_id) as epoch:
+            yield epoch
+
+
+@asynccontextmanager
+async def _account_work(conn: AsyncConnection[Any], user_id: UUID) -> AsyncIterator[int]:
     key = f"account-data:{user_id}"
-    row = await (
-        await conn.execute(
-            "select pg_try_advisory_lock_shared(hashtextextended(%s,0)) as locked", (key,)
-        )
-    ).fetchone()
+    try:
+        row = await (
+            await conn.execute(
+                "select pg_try_advisory_lock_shared(hashtextextended(%s,0)) as locked", (key,)
+            )
+        ).fetchone()
+    except BaseException:
+        with suppress(BaseException):
+            await conn.close()
+        raise
     if not row or not row["locked"]:
         raise pending_error()
+    primary: BaseException | None = None
     try:
         yield await generation(conn, user_id)
+    except BaseException as error:
+        primary = error
+        raise
     finally:
         if not conn.closed:
             try:
@@ -58,10 +77,13 @@ async def user_work(conn: AsyncConnection[Any], user_id: UUID) -> AsyncIterator[
                     "select pg_advisory_unlock_shared(hashtextextended(%s,0))", (key,)
                 )
             except OperationalError:
-                await conn.close()  # lost session already released its lock; preserve body error
+                with suppress(BaseException):
+                    await conn.close()  # preserve the body's original error
             except BaseException:
-                await conn.close()  # never return a session with a leaked advisory lock
-                raise
+                with suppress(BaseException):
+                    await conn.close()
+                if primary is None:
+                    raise
 
 
 async def _scrub_jobs(conn: AsyncConnection[Any], user_id: UUID) -> None:

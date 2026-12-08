@@ -1,7 +1,7 @@
 # S54 — Invited workspace access
 
-**Status:** Ready — two independent read-only contract/lock reviews completed before code;
-clarified invited-only drain, denied-task and reentrant-admin semantics. User resumed the accepted priority plan2026-12-08.
+**Status:** Implemented and verified — independent contract/diff reviews and root synthetic HTTP
+acceptance passed; pending root-managed PR merge. User resumed the accepted priority plan2026-12-08.
 **Owner:** backend/data; one author worktree. Phase1 identity foundation; setup state is S55.
 
 ## Spec / student behavior
@@ -105,7 +105,13 @@ invited mode. Do not make a live OAuth call or auto-enroll any retained account.
 
 ## Acceptance / rollout limits
 
-Pending. This is application workspace admission, not institutional enrollment proof, Google
+29 new synthetic cases; full916 backend passed/1 optional Storage skip. Ruff/format/pyright and
+exact public OpenAPI parity passed. Root verified actual HTTP401/403/no-profile, grant/me/feed200
+and revoke/me403/feed404 with a fresh temporary UUID; its Auth data and server were removed.
+Unchanged frontend102 unit/6 browser/build/static checks passed. See
+[handoff](../handoff/s54-workspace-access.md) and [runbook](../deployment/workspace-access.md).
+
+This is application workspace admission, not institutional enrollment proof, Google
 provider configuration, hosted-browser login, durable billing quotas, or public-student launch.
 Drain all API/worker versions before enabling invited mode; an old process/open mode/direct SQL
 writer is not fenced by new code. Apply0010 first, provision reviewed UUID grants using trusted

@@ -39,6 +39,7 @@ class Settings(BaseSettings):
     # Where the agent's tools and chat history live: "mock" (S02 mock semester, in-memory chats)
     # or "db" (S01 database via DATABASE_URL, e.g. the S03 seed).
     data_source: Literal["mock", "db"] = "mock"
+    workspace_access_policy: Literal["open", "invited"] = "open"
     embeddings_provider: Literal["gemini", "openai", "fake"] = "gemini"
     web_origin: str = "http://localhost:3000"
     public_api_url: str = "http://localhost:8000"  # used to build calendar feed URLs (S25)
@@ -53,11 +54,14 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def production_guard(self) -> Self:
+        if self.workspace_access_policy == "invited" and self.data_source != "db":
+            raise ValueError("workspace_access_policy invited requires data_source db")
         if self.app_env != "production":
             return self
         errors: list[str] = []
         for name, expected in (
             ("data_source", "db"),
+            ("workspace_access_policy", "invited"),
             ("chat_mode", "agent"),
             ("embeddings_provider", "gemini"),
             ("browser_provider", "disabled"),

@@ -334,7 +334,49 @@ def _embedding_stage(argv: list[str]) -> int:
     return _run_async(run())
 
 
+def _workspace_access(argv: list[str]) -> int:
+    from uuid import UUID
+
+    parser = argparse.ArgumentParser(prog="app workspace-access")
+    parser.add_argument("--user-id", required=True, type=UUID)
+    parser.add_argument("--action", required=True, choices=["grant", "revoke"])
+    opts = parser.parse_args(argv)
+
+    async def run() -> int:
+        import psycopg
+        from psycopg.rows import dict_row
+
+        from app.core.settings import get_settings
+        from app.db.workspace_access import set_access
+
+        try:
+            async with await psycopg.AsyncConnection.connect(
+                get_settings().database_url,
+                autocommit=True,
+                row_factory=dict_row,  # type: ignore[arg-type]
+                connect_timeout=5,
+                options="-c statement_timeout=5000",
+            ) as conn:
+                mode = await set_access(conn, opts.user_id, opts.action)
+        except Exception:
+            print(
+                "Workspace access unavailable. Check the account and configuration, "
+                "or retry after active work finishes.",
+                file=sys.stderr,
+            )
+            return 1
+        print(
+            "Workspace access updated."
+            if mode == "enforced"
+            else "Workspace grant stored; not enforced in this environment."
+        )
+        return 0
+
+    return _run_async(run())
+
+
 COMMANDS = {
+    "workspace-access": _workspace_access,
     "openapi": lambda _argv: _openapi(),
     "embedding-backfill-preview": _embedding_preview,
     "embedding-backfill-stage": _embedding_stage,
