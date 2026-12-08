@@ -1,6 +1,6 @@
 # Neal: progress
 
-**Branch:** `codex/student-experience-plan` · **Role:** planning coordinator · **Updated:** 2026-12-02
+**Branch:** `codex/student-experience-plan` · **Role:** planning coordinator · **Updated:** 2026-12-08
 
 ## Done
 - Planning PR33 and implementation PR34–PR39/S37–S53 merged main on2026-12-02 by explicit user authorization. Existing feature handoffs preserve historical evidence.
@@ -8,7 +8,7 @@
 - Real LOCAL Storage synthetic round trip passed stage/encryption/replay/unchanged evidence/clear-data purge; only its fresh UUID account/objects removed. Real dev/API before/after passed; desktop/375px phone controls/overflow pass. API/worker restarted after fixture suite; no retained data reset or paid/live-platform calls.
 
 ## In progress
-- Planning only, awaiting user approval: docs/post-hackathon/student-experience-plan.md, pushed633f38b in draft PR42. Three agents reviewed current code and dependencies; coordinator reconciled phased TDD/branches/reviews. No new implementation, tests, migrations, installs or service changes.
+- Implementation resumed by user 2026-12-08; re-audit complete: docs/post-hackathon/student-experience-plan.md, pushed633f38b in draft PR42. Three agents reviewed current code and dependencies; coordinator reconciled phased TDD/branches/reviews. No new implementation, tests, migrations, installs or service changes.
 
 ## Next
 1. User reviews/approves seven-phase plan/defaults: Google identity → guided setup → hosted GCal subscription → course chats → modern UI → index cutover → remaining sync reliability.
@@ -16,7 +16,7 @@
 3. Keep Gemini; distinguish code verification from external OAuth/HTTPS/UMass/manual gates. Budget/operations/pilot requirements remain before public student launch.
 
 ## Blocked on / needs from others
-- Awaiting requested plan approval. Live sign-in/subscription verification will need Google/Supabase configuration, HTTPS staging and consenting tester; no secrets requested in chat.
+- Fresh local stack/baseline check underway; Google live configuration remains a later external gate. Live sign-in/subscription verification will need Google/Supabase configuration, HTTPS staging and consenting tester; no secrets requested in chat.
 
 ## Contract change proposals
 - S53 adds no schema/API/SSE/seed fields or dependencies. Staging objects are private/encrypted under the existing account deletion prefix.

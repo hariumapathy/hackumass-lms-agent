@@ -1,6 +1,7 @@
 # Student experience implementation plan
 
-**Status: Draft — awaiting user approval. No implementation authorized by this document yet.**
+**Status: Implementation authorized by the user’s 2026-12-08 continue request.**
+Per-feature specs still require review, red tests and independent acceptance before merge.
 **Date:** 2026-12-02 · **Baseline:** main `f1b6bd6` · **Planning branch:** `codex/student-experience-plan`.
 This is the proposed priority amendment to the original P00–P16 roadmap. Three planning agents
 inspected identity/setup, calendar/chat boundaries, and UI/index/sync; the coordinator reconciled

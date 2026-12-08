@@ -23,6 +23,11 @@ Keep entries short and factual. Link specs (`S11`), commits (short hash) and PRs
 
 
 
+## 2026-12-08 · Neal's laptop · Codex · resumed student-experience implementation
+**Authorization:** user requests re-explore/list remaining first, then continue until finished or usage ends. Coordinator/three read-only agents rechecked main f1b6bd6; only PR42 planning docs exist beyond S37–S53, no new feature code. Findings listed to user before implementation. Latest continue instruction authorizes starting the reviewed priority plan and root-reviewed green merges.
+**Current findings:** Google eligibility/setup state absent; Canvas-required local wizard immediately imports all classes; /sync ignores course_id; static hosted source controls mismatch disabled browser; calendar click falsely claims Added; course chat is prefill only; index apply/rollback, recovery, budgets and hosting/pilot remain incomplete. Keep Gemini and imported data.
+**Next:** setup/fresh baseline (local stack currently stopped), merge authorized plan checkpoint, then narrow S54 workspace eligibility spec/test/design/red/code/review cycle on its own branch/worktree. Persistent setup foundation is the next separate S55; no batch implementation. No secrets inspected, live LMS/model calls, resets or production deployment.
+
 ## 2026-12-02 · Neal's laptop · Codex · student-experience priority plan
 **Request/status:** user asks to see and approve a proper implementation plan before coding. New docs-only branch codex/student-experience-plan off current main f1b6bd6. No application/tests/migrations/services/credentials/dependencies changed and no implementation/hosting/model calls authorized in this phase.
 **Done:** three read-only planning agents inspected real auth/setup/calendar/chat/UI/index/sync seams; coordinator checked code and current official Google/Supabase/UMass references, then wrote post-hackathon/student-experience-plan.md. Seven phases preserve requested order, per-feature spec/TDD, separate branches/worktrees, independent review and green root-managed merges after approval. Minimal setup-state dependency moved to phase1; necessary selected-source/new-class correctness stays in phase2 rather than deferred sync work. Clarified bearer-feed/privacy/click-success, source-link canonical authority and archived-history/new-answer context boundaries after peer review.
