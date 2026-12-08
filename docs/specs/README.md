@@ -76,6 +76,8 @@ All specs below start as `Draft`. Review and mark `Ready` during hours 0–2 (St
 
 | S53 | [Approved embedding staging](S53-embedding-staging.md) | Done — merged [PR39](https://github.com/hariumapathy/hackumass-lms-agent/pull/39); launch gates tracked separately |
 
+| S54 | [Invited workspace access](S54-workspace-access.md) | Ready; reviewed identity-first admission; tests-first next |
+
 ## Cross-cutting rules (apply to every spec)
 - [AGENTS.md non-negotiable rules](../../AGENTS.md#non-negotiable-rules)
 - Every table has `user_id` + Row Level Security; every query and tool is scoped to the authenticated user.
