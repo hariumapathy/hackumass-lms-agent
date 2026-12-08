@@ -1,6 +1,6 @@
 # Implementation plan after design approval
 
-> **New priority proposal (2026-12-02, awaiting approval):** [Student experience implementation plan](student-experience-plan.md) follows the user-requested Google sign-in → guided setup → hosted Google subscriptions → course chats → modern UI → index cutover → remaining sync sequence. It is planning only and does not mark any new spec Ready.
+> **Accepted priority order (2026-12-08):** [Student experience implementation plan](student-experience-plan.md) governs Google sign-in → guided setup → hosted Google subscriptions → course chats → modern UI → index cutover → remaining sync. The user authorized continued per-feature implementation and root-reviewed green merges; each feature still requires its own reviewed Ready spec and tests-first evidence. S54 is the first identity foundation, not completion of the whole plan.
 
 > **Current checkpoint (2026-12-02):** user authorized consolidation; PR33–PR39/S37–S53 are merged into `main`. Earlier planning/review-branch instructions below are historical. Future work still follows per-feature specs/TDD/review. See [current launch readiness](../deployment/launch-readiness.md) for10 core workstreams and5 expansion packages; merge is not deployment.
 

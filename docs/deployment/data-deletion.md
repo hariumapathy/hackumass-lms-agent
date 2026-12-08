@@ -1,6 +1,7 @@
 # Clearing saved data (S40)
 
-Implementation is on `codex/post-hackathon-implementation` / draft PR34, **not main**. Review the [spec and test cases](../specs/S40-complete-data-deletion.md) before rollout.
+S40 was merged into main through PR34 on2026-12-02. Earlier branch checkpoints are historical;
+the rollout/restore gates below still apply. Review the [spec and test cases](../specs/S40-complete-data-deletion.md) before rollout.
 
 ## Operator setup
 

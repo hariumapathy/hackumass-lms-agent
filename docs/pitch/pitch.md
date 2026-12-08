@@ -68,6 +68,7 @@ See [hackathon.md → Judging criteria](../hackathon.md#judging-criteria--how-we
 | Embedding contract (S50) | Separate review branch: explicit provider identity and malformed-output guards before upload/SQL;24 new cases; S51 handles persisted/query provenance and backfill remains pending |
 | Vector provenance (S51) | Separate review branch: only matching known query/index spaces produce vector candidates; lexical legacy evidence retained;21 cases, consented backfill/cutover still pending |
 | Backfill review (S52) | Separate review branch: bounded read-only metadata preview of missing/mismatched embeddings; no private text/model calls, no rebuild or cutover yet |
-| Approved staging (S53) | Separate review branch: exact-preview approval prepares encrypted vectors with validated zero-call replay;45 new cases and actual local Storage smoke; live cutover still pending |
+| Approved staging (S53) | Merged baseline: exact-preview approval prepares encrypted vectors with validated zero-call replay;45 new cases and actual local Storage smoke; live cutover still pending |
+| Pilot workspace access (S54) | Implemented/tested on review branch: exact Auth UUID grants, drained revocation and privacy cleanup;29 new cases and actual synthetic HTTP/feed proof. Google configuration/setup UX remain separate |
 | Echo360 lecture recordings (S15) | ⬜ stretch; hidden in the app (no connector) |
 | _everything else_ | ⬜ in progress, see [specs](../specs/README.md) |

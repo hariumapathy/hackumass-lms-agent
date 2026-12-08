@@ -14,6 +14,7 @@ def production(**overrides):
     values: dict[str, Any] = dict(
         app_env="production",
         data_source="db",
+        workspace_access_policy="invited",
         chat_mode="agent",
         embeddings_provider="gemini",
         browser_provider="disabled",

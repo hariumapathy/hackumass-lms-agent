@@ -43,6 +43,7 @@ def _test_auth_settings(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
     for key in ("GEMINI_API_KEY", "OPENAI_API_KEY", "ANTHROPIC_API_KEY"):
         monkeypatch.setenv(key, "")
     monkeypatch.setenv("CHAT_MODE", "auto")
+    monkeypatch.setenv("WORKSPACE_ACCESS_POLICY", "open")
     monkeypatch.setenv("DATABASE_URL", os.environ.get("TEST_DATABASE_URL", LOCAL_DB))
     get_settings.cache_clear()
     deps.get_verifier.cache_clear()

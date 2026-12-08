@@ -90,6 +90,14 @@ async def sync_platform(context: JobContext, job: dict[str, Any]) -> None:
 async def execute_sync(
     conn: AsyncConnection[Any], sj: SyncJob, *, final_attempt: bool, clock: Clock | None = None
 ) -> str:
+    # Direct delivery helpers must deny before credentials or source-failure classification.
+    async with user_work(conn, sj.user_id):
+        return await _execute_sync(conn, sj, final_attempt=final_attempt, clock=clock)
+
+
+async def _execute_sync(
+    conn: AsyncConnection[Any], sj: SyncJob, *, final_attempt: bool, clock: Clock | None = None
+) -> str:
     """Decrypt the secret, run the pipeline, queue follow-up jobs. Raises PlatformError to retry."""
     clock = clock or SystemClock()
     run = await repo.get_run(conn, sj.user_id, sj.sync_run_id)
